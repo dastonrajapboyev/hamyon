@@ -37,15 +37,15 @@ lib/
 
 ## 🧰 Texnologiyalar
 
-| Vazifa | Paket |
-|---|---|
-| UI | [`cupertino_ui`](https://pub.dev/packages/cupertino_ui) |
+| Vazifa           | Paket                                                                                                                                 |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| UI               | [`cupertino_ui`](https://pub.dev/packages/cupertino_ui)                                                                               |
 | State management | [`flutter_riverpod`](https://pub.dev/packages/flutter_riverpod) + [`riverpod_generator`](https://pub.dev/packages/riverpod_generator) |
-| Navigatsiya | [`go_router`](https://pub.dev/packages/go_router) |
-| Modellar | [`freezed`](https://pub.dev/packages/freezed) |
-| ID | [`uuid`](https://pub.dev/packages/uuid) (v7) |
-| Database | [`drift`](https://pub.dev/packages/drift) (SQLite, web'da WASM) |
-| Lint | [`very_good_analysis`](https://pub.dev/packages/very_good_analysis) |
+| Navigatsiya      | [`go_router`](https://pub.dev/packages/go_router)                                                                                     |
+| Modellar         | [`freezed`](https://pub.dev/packages/freezed)                                                                                         |
+| ID               | [`uuid`](https://pub.dev/packages/uuid) (v7)                                                                                          |
+| Database         | [`drift`](https://pub.dev/packages/drift) (SQLite, web'da WASM)                                                                       |
+| Lint             | [`very_good_analysis`](https://pub.dev/packages/very_good_analysis)                                                                   |
 
 ## 🚀 Ishga tushirish
 
@@ -66,21 +66,21 @@ dart format .              # Formatlash
 
 ## 📚 Darslar
 
-| # | Mavzu | Holat |
-|---|---|---|
-| 01 | [Loyiha sozlamalari](docs/lessons/01-setup.md) | ✅ |
-| 02 | [Design system](docs/lessons/02-design-system.md) | ✅ |
-| 03 | [Navigatsiya](docs/lessons/03-navigation.md) | ✅ |
-| 04 | [Domain modellari](docs/lessons/04-domain-models.md) | ✅ |
-| 05 | [Database (Drift)](docs/lessons/05-database.md) | ✅ |
-| 06 | [State (Riverpod)](docs/lessons/06-state-riverpod.md) | ✅ |
-| 07 | [Bosh ekran](docs/lessons/07-home-screen.md) | ✅ |
-| 08 | Xarajat qo'shish | ⏳ |
-| 09 | Backend: Hono + D1 | ⏳ |
-| 10 | Backend: Auth | ⏳ |
-| 11 | Backend: Sync API | ⏳ |
-| 12 | Flutter'da sync | ⏳ |
-| 13 | Statistika | ⏳ |
-| 14 | Sozlamalar va tillar | ⏳ |
-| 15 | Testlar | ⏳ |
-| 16 | CI/CD va release | ⏳ |
+| #   | Mavzu                                                 | Holat |
+| --- | ----------------------------------------------------- | ----- |
+| 01  | [Loyiha sozlamalari](docs/lessons/01-setup.md)        | ✅    |
+| 02  | [Design system](docs/lessons/02-design-system.md)     | ✅    |
+| 03  | [Navigatsiya](docs/lessons/03-navigation.md)          | ✅    |
+| 04  | [Domain modellari](docs/lessons/04-domain-models.md)  | ✅    |
+| 05  | [Database (Drift)](docs/lessons/05-database.md)       | ✅    |
+| 06  | [State (Riverpod)](docs/lessons/06-state-riverpod.md) | ✅    |
+| 07  | [Bosh ekran](docs/lessons/07-home-screen.md)          | ✅    |
+| 08  | Xarajat qo'shish                                      | ⏳    |
+| 09  | Backend: Hono + D1                                    | ⏳    |
+| 10  | Backend: Auth                                         | ⏳    |
+| 11  | Backend: Sync API                                     | ⏳    |
+| 12  | Flutter'da sync                                       | ⏳    |
+| 13  | Statistika                                            | ⏳    |
+| 14  | Sozlamalar va tillar                                  | ⏳    |
+| 15  | Testlar                                               | ⏳    |
+| 16  | CI/CD va release                                      | ⏳    |

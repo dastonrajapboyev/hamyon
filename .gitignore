@@ -46,3 +46,6 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# flutter run paytida "s" bosilganda olinadigan skrinshotlar
+flutter_*.png
