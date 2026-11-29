@@ -87,6 +87,12 @@ Ish jarayoni qoidalari:
 - Commit'dan oldin `git status` va `git diff --cached --stat`: foydalanuvchining o'z tahrirlari (masalan, README
   IDE formatlashi) va `flutter_*.png` skrinshotlar so'ralmasa commit'ga kirmasin.
 - Foydalanuvchining `flutter run` jarayonini (`run -d chrome`) to'xtatmaslik; faqat o'zim ochgan PID'larni.
+- `flutter build web`ni foydalanuvchining `flutter run`i ishlab turganda ISHGA TUSHIRMASLIK: ikkalasi `build/` va
+  `.dart_tool/`ga yozadi, dev server buziladi ("Cannot find context", "No client connected"). Avval tekshirish:
+  PowerShell `Get-CimInstance Win32_Process -Filter "Name='dart.exe'"` -> CommandLine'da `run -d chrome` bormi.
+  Bor bo'lsa, release build'ni CI'ga qoldirish (`flutter analyze` + `flutter test` yetarli).
+- Foydalanuvchiga web'da F5 emas, terminalda `R` (hot restart) tavsiya qilinadi; F5 debug ulanishini uzadi.
+  Ulanish uzilsa: `q` -> Chrome oynasini yopish -> `flutter run -d chrome --web-port=7206`.
 
 Deploy (web): GitHub Pages, `.github/workflows/deploy-web.yml` (main'ga push -> analyze, test, build, deploy).
 Manzil `https://dastonrajapboyev.github.io/hamyon/`, build `--base-href /hamyon/`. CI'dagi `flutter-version` lokal SDK bilan bir xil bo'lsin.
