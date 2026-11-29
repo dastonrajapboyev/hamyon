@@ -67,13 +67,17 @@ dart format .              # Formatlash
 |---|---|---|
 | 01 | [Loyiha sozlamalari](docs/lessons/01-setup.md) | ✅ |
 | 02 | [Design system](docs/lessons/02-design-system.md) | ✅ |
-| 03 | Navigatsiya | ⏳ |
+| 03 | [Navigatsiya](docs/lessons/03-navigation.md) | ✅ |
 | 04 | Domain modellari | ⏳ |
 | 05 | Database (Drift) | ⏳ |
 | 06 | State (Riverpod) | ⏳ |
 | 07 | Bosh ekran | ⏳ |
 | 08 | Xarajat qo'shish | ⏳ |
-| 09 | Statistika | ⏳ |
-| 10 | Sozlamalar va tillar | ⏳ |
-| 11 | Testlar | ⏳ |
-| 12 | CI/CD va release | ⏳ |
+| 09 | Backend: Hono + D1 | ⏳ |
+| 10 | Backend: Auth | ⏳ |
+| 11 | Backend: Sync API | ⏳ |
+| 12 | Flutter'da sync | ⏳ |
+| 13 | Statistika | ⏳ |
+| 14 | Sozlamalar va tillar | ⏳ |
+| 15 | Testlar | ⏳ |
+| 16 | CI/CD va release | ⏳ |

@@ -47,6 +47,9 @@ Design system: `lib/core/design_system/` (tokenlar `AppColors`, `AppSpacing`, `A
 Widget'larda xom `Color(...)`/raqamli padding yozilmaydi, faqat tokenlar.
 Named konstruktor Dart 3.14'da: `const new primary(...)` (nuqtasiz).
 
+Router: `lib/app/router/` (`AppRoutes` yo'l konstantalari, `routerProvider` - Riverpod `Provider<GoRouter>`).
+Tab bar: `StatefulShellRoute.indexedStack` + `lib/app/shell/app_shell.dart`. Navigatsiya asosan `context.go`.
+
 ## Stek (reja)
 | Vazifa | Paket | Holat |
 |---|---|---|
@@ -54,13 +57,22 @@ Named konstruktor Dart 3.14'da: `const new primary(...)` (nuqtasiz).
 | Router | go_router (StatefulShellRoute bilan tab bar) | ✅ qo'shilgan |
 | Modellar | freezed + json_serializable | 4-dars |
 | Database | drift + drift_flutter (web'da ham ishlaydi) | 5-dars |
-| Grafik | fl_chart | 9-dars |
-| Tarjima | flutter_localizations + ARB (uz/ru/en) | 10-dars |
-| Test | flutter_test + mocktail | 11-dars |
+| ID | uuid (v7, klientda yaratiladi) | 4-dars |
+| HTTP | dio | 12-dars |
+| Grafik | fl_chart | 13-dars |
+| Tarjima | flutter_localizations + ARB (uz/ru/en) | 14-dars |
+| Test | flutter_test + mocktail | 15-dars |
 
-## Backend strategiyasi
-- 1-bosqich: **offline-first**, faqat lokal Drift (SQLite). Backend yo'q.
-- 2-bosqich: cloud sync. Foydalanuvchi TS bilgani uchun variantlar: **Supabase** (tez) yoki o'z backend'i **NestJS + PostgreSQL** (portfolio uchun kuchliroq). Repository pattern tufayli UI o'zgarmaydi.
+## Backend strategiyasi (tanlangan)
+- **Offline-first**: ilova to'liq lokal Drift (SQLite) bilan ishlaydi, backend faqat sync va auth uchun.
+- **Stek:** Cloudflare Workers + **Hono** (TypeScript) + **D1** (SQLite) + **Drizzle ORM** + **Zod**
+  (`@hono/zod-openapi` bilan OpenAPI). Auth: Better Auth yoki Google/Apple Sign-In + JWT.
+  Foydalanuvchi oldingi loyihalarda shu stek bilan Cloudflare'da ishlagan.
+- **Joylashuv:** shu repo ichida `server/` papka (Flutter kodi ildizda qoladi).
+- **Sync uchun model talablari (4-darsdan boshlab majburiy):** ID klientda yaratiladigan UUID v7,
+  har bir yozuvda `createdAt`, `updatedAt`, soft delete uchun `deletedAt`. Autoincrement ID ishlatilmaydi.
+- **Sync API:** `POST /sync/push` (o'zgarishlar), `GET /sync/pull?since=<updatedAt>`; konflikt: last-write-wins (`updatedAt`).
+- Repository pattern: UI va domain backend'dan bexabar.
 - Ixtiyoriy: React admin/web dashboard.
 
 ## Darslar holati
@@ -68,16 +80,20 @@ Named konstruktor Dart 3.14'da: `const new primary(...)` (nuqtasiz).
 |---|---|---|
 | 01 | Loyiha sozlamalari | ✅ |
 | 02 | Design system (ranglar, tipografiya, spacing tokenlari, iOS komponentlar: grouped list, card, button; light/dark) | ✅ |
-| 03 | Navigatsiya (go_router, tab bar: Bosh, Statistika, Sozlamalar) | ⏭ keyingi |
-| 04 | Domain modellari (Transaction, Category) | ⏳ |
+| 03 | Navigatsiya (go_router, tab bar: Bosh, Statistika, Sozlamalar) | ✅ |
+| 04 | Domain modellari (Transaction, Category; sync-ready: UUID v7, updatedAt, deletedAt) | ⏭ keyingi |
 | 05 | Database (Drift, repository) | ⏳ |
 | 06 | State (Riverpod) | ⏳ |
 | 07 | Bosh ekran | ⏳ |
 | 08 | Xarajat qo'shish (forma, iOS sheet) | ⏳ |
-| 09 | Statistika (grafiklar) | ⏳ |
-| 10 | Sozlamalar, til, valyuta (UZS) | ⏳ |
-| 11 | Testlar | ⏳ |
-| 12 | CI/CD, release (Play Store, Web deploy, iOS via GitHub Actions) | ⏳ |
+| 09 | Backend: Hono + D1 + Drizzle sozlash (`server/`) | ⏳ |
+| 10 | Backend: Auth | ⏳ |
+| 11 | Backend: Sync API (push/pull) | ⏳ |
+| 12 | Flutter'da sync (dio, offline queue) | ⏳ |
+| 13 | Statistika (grafiklar) | ⏳ |
+| 14 | Sozlamalar, til, valyuta (UZS) | ⏳ |
+| 15 | Testlar | ⏳ |
+| 16 | CI/CD, release (Play Store, Web + Workers deploy, iOS via GitHub Actions) | ⏳ |
 
 ## Buyruqlar
 ```bash
