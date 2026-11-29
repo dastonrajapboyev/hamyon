@@ -74,7 +74,7 @@ dart format .              # Formatlash
 | 04 | [Domain modellari](docs/lessons/04-domain-models.md) | ✅ |
 | 05 | [Database (Drift)](docs/lessons/05-database.md) | ✅ |
 | 06 | [State (Riverpod)](docs/lessons/06-state-riverpod.md) | ✅ |
-| 07 | Bosh ekran | ⏳ |
+| 07 | [Bosh ekran](docs/lessons/07-home-screen.md) | ✅ |
 | 08 | Xarajat qo'shish | ⏳ |
 | 09 | Backend: Hono + D1 | ⏳ |
 | 10 | Backend: Auth | ⏳ |

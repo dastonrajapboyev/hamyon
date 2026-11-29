@@ -17,6 +17,7 @@ void main() {
     await pumpHamyonApp(tester);
 
     expect(find.text('Hamyon'), findsOneWidget);
-    expect(find.text('Joriy balans'), findsOneWidget);
+    // "<Oy> balansi" - oy nomi bugungi sanaga bog'liq.
+    expect(find.textContaining('balansi'), findsOneWidget);
   });
 }

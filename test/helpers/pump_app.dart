@@ -12,6 +12,8 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+// `Override` tipi Riverpod 3'da `misc.dart` ichida.
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hamyon/app/app.dart';
 import 'package:hamyon/core/database/app_database.dart';
@@ -29,16 +31,18 @@ AppDatabase createTestDatabase() {
 //
 // `{AppDatabase? database}` - ixtiyoriy named parametr. Test o'zi bazaga
 // oldindan ma'lumot yozmoqchi bo'lsa, o'z bazasini beradi.
+// `overrides` - qo'shimcha almashtirishlar (masalan, qat'iy `clockProvider`).
 Future<AppDatabase> pumpHamyonApp(
   WidgetTester tester, {
   AppDatabase? database,
+  List<Override> overrides = const [],
 }) async {
   final db = database ?? createTestDatabase();
 
   await tester.pumpWidget(
     ProviderScope(
       // `overrideWithValue` - provider "retsepti" o'rniga tayyor qiymat.
-      overrides: [appDatabaseProvider.overrideWithValue(db)],
+      overrides: [appDatabaseProvider.overrideWithValue(db), ...overrides],
       child: const HamyonApp(),
     ),
   );

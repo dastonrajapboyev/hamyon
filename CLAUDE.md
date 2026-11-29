@@ -73,6 +73,20 @@ Oy oralig'i lokal vaqtda (`monthRangeOf`). Debug UI faqat `kDebugMode` (`package
 Testlar: `ProviderContainer.test(overrides: [...])`; autoDispose provider'ni `read(.future)` dan oldin `listen` qilish shart.
 Widget testlari: `test/helpers/pump_app.dart` `pumpHamyonApp` (xotiradagi baza). Tozalash: unmount -> `pump(100ms)` -> `db.close()`,
 aks holda test osilib qoladi. Testlarni `flutter test --timeout 30s` bilan ishga tushirish.
+`pumpHamyonApp(tester, database: db, overrides: [clockProvider.overrideWithValue(...)])` (`Override` - `flutter_riverpod/misc.dart`).
+
+Formatlash: `lib/core/formatting/` (`formatMoney` + `MoneySign`, `formatDayLabel`, `formatMonthName`; 14-darsda intl'ga o'tadi).
+UI "hozir"ni `clockProvider`dan oladi. Kategoriya ikonka/rangi: `category_visuals.dart` extension (`category.icon`, `category.color`).
+Rang qoidasi: daromad `AppColors.income`, xarajat ro'yxatda `textPrimary`; qizil faqat ogohlantirish uchun.
+Ko'rinmas/o'xshash belgilar (NBSP, U+2212) kodda faqat ` ` / `−` escape bilan yoziladi.
+
+Ish jarayoni qoidalari:
+- Unicode matnli fayllarni (CLAUDE.md, README, darslar) Edit tool bilan tahrirlash; Python heredoc Windows'da cp1252
+  muammosini beradi. Python kerak bo'lsa: manba faqat ASCII, belgilar `chr()`/`\uXXXX`, fayllar `rb`/`wb`.
+- Skript xato bersa, keyingi git buyruqlari ishlamasin (`&&` bilan bog'lash).
+- Commit'dan oldin `git status` va `git diff --cached --stat`: foydalanuvchining o'z tahrirlari (masalan, README
+  IDE formatlashi) va `flutter_*.png` skrinshotlar so'ralmasa commit'ga kirmasin.
+- Foydalanuvchining `flutter run` jarayonini (`run -d chrome`) to'xtatmaslik; faqat o'zim ochgan PID'larni.
 
 ## Stek (reja)
 | Vazifa | Paket | Holat |
@@ -108,8 +122,8 @@ aks holda test osilib qoladi. Testlarni `flutter test --timeout 30s` bilan ishga
 | 04 | Domain modellari (Transaction, Category; sync-ready: UUID v7, updatedAt, deletedAt) | ✅ |
 | 05 | Database (Drift, repository) | ✅ |
 | 06 | State (Riverpod) | ✅ |
-| 07 | Bosh ekran | ⏭ keyingi |
-| 08 | Xarajat qo'shish (forma, iOS sheet) | ⏳ |
+| 07 | Bosh ekran | ✅ |
+| 08 | Xarajat qo'shish (forma, iOS sheet) | ⏭ keyingi |
 | 09 | Backend: Hono + D1 + Drizzle sozlash (`server/`) | ⏳ |
 | 10 | Backend: Auth | ⏳ |
 | 11 | Backend: Sync API (push/pull) | ⏳ |

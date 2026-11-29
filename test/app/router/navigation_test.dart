@@ -44,7 +44,7 @@ void main() {
       expect(_tab('Bosh'), findsOneWidget);
       expect(_tab('Statistika'), findsOneWidget);
       expect(_tab('Sozlamalar'), findsOneWidget);
-      expect(find.text('Joriy balans'), findsOneWidget);
+      expect(find.textContaining('balansi'), findsOneWidget);
     });
 
     testWidgets('tab bosilganda mos ekran ochiladi', (tester) async {
@@ -55,7 +55,7 @@ void main() {
       // IndexedStack'da Bosh ekran xotirada qoladi, lekin ko'rinmaydi.
       // `find` default holatda ko'rinmas (offstage) widget'larni o'tkazib
       // yuboradi.
-      expect(find.text('Joriy balans'), findsNothing);
+      expect(find.textContaining('balansi'), findsNothing);
     });
 
     testWidgets('tabning ichki stek holati saqlanadi', (tester) async {
