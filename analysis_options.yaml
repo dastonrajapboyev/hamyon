@@ -1,0 +1,41 @@
+# =============================================================================
+# Kod sifati qoidalari (Linter)
+# =============================================================================
+# React'dagi `.eslintrc` ning Dart'dagi ekvivalenti.
+#
+# `very_good_analysis` - Very Good Ventures kompaniyasining qat'iy qoidalar
+# to'plami. Ko'plab yirik kompaniyalar production'da shuni ishlatadi.
+# Oddiy `flutter_lints` dan ancha qattiqroq, shuning uchun boshidan
+# "toza kod" odatini shakllantiradi.
+#
+# Tekshirish:  flutter analyze
+# =============================================================================
+
+include: package:very_good_analysis/analysis_options.yaml
+
+analyzer:
+  # Avtomatik generatsiya qilingan fayllarni tekshirmaymiz
+  # (keyingi darslarda freezed, drift, riverpod generator qo'shamiz).
+  exclude:
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    - "lib/l10n/generated/**"
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
+
+  # Xatolarni qattiqroq qilamiz: bular "warning" emas, "error" bo'ladi.
+  errors:
+    missing_required_param: error
+    missing_return: error
+
+linter:
+  rules:
+    # Har bir public class/funksiyaga `///` doc-comment yozish talabi.
+    # Bu kutubxona (package) yozganda kerak, ilova (app) uchun esa
+    # ortiqcha shovqin. Shuning uchun o'chiramiz.
+    public_member_api_docs: false

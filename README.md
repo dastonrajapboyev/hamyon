@@ -1,0 +1,79 @@
+# 💰 Hamyon
+
+Shaxsiy xarajatlarni hisobga olish uchun zamonaviy ilova. Dizayn toza, iOS uslubida.
+**Bitta kod bazadan** iOS, Android, Web, Windows, macOS va Linux uchun ishlaydi.
+
+> Loyiha bir vaqtning o'zida **Flutter darsligi** ham: har bir bosqich
+> [`docs/lessons/`](docs/lessons/) papkasida batafsil tushuntirilgan.
+
+## ✨ Imkoniyatlar (reja)
+
+- [ ] Daromad va xarajatlarni kiritish
+- [ ] Kategoriyalar
+- [ ] Oylik statistika va grafiklar
+- [ ] Light / Dark rejim
+- [ ] 3 til: O'zbek, Русский, English
+- [ ] Offline-first: internetsiz ishlaydi
+- [ ] Cloud sinxronizatsiya
+
+## 🏗 Arxitektura
+
+**Feature-first Clean Architecture**:
+
+```
+lib/
+├── main.dart              # Kirish nuqtasi
+├── app/                   # Ilova darajasi: App widget, router, tema
+├── core/                  # Umumiy kod: design system, utils
+└── features/              # Har bir feature mustaqil modul
+    └── <feature>/
+        ├── domain/        # Biznes mantiq (entity, repository interfeysi)
+        ├── data/          # Ma'lumot manbalari (database, API)
+        └── presentation/  # UI: ekranlar, widget'lar, controller'lar
+```
+
+**Bog'liqlik qoidasi:** `presentation → domain ← data`.
+`domain` hech narsaga bog'liq emas (sof Dart).
+
+## 🧰 Texnologiyalar
+
+| Vazifa | Paket |
+|---|---|
+| UI | [`cupertino_ui`](https://pub.dev/packages/cupertino_ui) |
+| State management | [`flutter_riverpod`](https://pub.dev/packages/flutter_riverpod) |
+| Navigatsiya | [`go_router`](https://pub.dev/packages/go_router) |
+| Lint | [`very_good_analysis`](https://pub.dev/packages/very_good_analysis) |
+
+## 🚀 Ishga tushirish
+
+```bash
+flutter pub get
+flutter run -d chrome      # Web
+flutter run -d windows     # Windows (Visual Studio C++ kerak)
+flutter run                # Ulangan telefon / emulator
+```
+
+## ✅ Sifat tekshiruvi
+
+```bash
+flutter analyze            # Lint
+flutter test               # Testlar
+dart format .              # Formatlash
+```
+
+## 📚 Darslar
+
+| # | Mavzu | Holat |
+|---|---|---|
+| 01 | [Loyiha sozlamalari](docs/lessons/01-setup.md) | ✅ |
+| 02 | Design system | ⏳ |
+| 03 | Navigatsiya | ⏳ |
+| 04 | Domain modellari | ⏳ |
+| 05 | Database (Drift) | ⏳ |
+| 06 | State (Riverpod) | ⏳ |
+| 07 | Bosh ekran | ⏳ |
+| 08 | Xarajat qo'shish | ⏳ |
+| 09 | Statistika | ⏳ |
+| 10 | Sozlamalar va tillar | ⏳ |
+| 11 | Testlar | ⏳ |
+| 12 | CI/CD va release | ⏳ |
