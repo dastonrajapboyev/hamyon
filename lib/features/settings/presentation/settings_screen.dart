@@ -3,12 +3,17 @@
 // =============================================================================
 // Hozircha faqat navigatsiyani ko'rsatadi: "Ilova haqida" ichki sahifasi.
 // Til, valyuta va mavzu sozlamalari 14-darsda ishlaydigan bo'ladi.
+// Debug build'da bazani tekshirish bo'limi ham bor (6-dars).
 // =============================================================================
 
 import 'package:cupertino_ui/cupertino_ui.dart';
+// `kDebugMode` - `flutter run` (debug) da true, release build'da false.
+// Kompilyator release'da `if (kDebugMode)` blokini butunlay olib tashlaydi.
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:go_router/go_router.dart';
 import 'package:hamyon/app/router/app_routes.dart';
 import 'package:hamyon/core/design_system/design_system.dart';
+import 'package:hamyon/features/settings/presentation/widgets/database_debug_section.dart';
 
 class SettingsScreen extends StatelessWidget {
   const new({super.key});
@@ -63,6 +68,10 @@ class SettingsScreen extends StatelessWidget {
               ],
             ),
           ),
+          // "Collection if" - ro'yxat ichida shartli element.
+          // JSX'dagi `{isDebug && <DebugSection />}` ga o'xshaydi.
+          if (kDebugMode)
+            const SliverToBoxAdapter(child: DatabaseDebugSection()),
         ],
       ),
     );

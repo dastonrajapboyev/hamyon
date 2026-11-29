@@ -40,7 +40,7 @@ lib/
 | Vazifa | Paket |
 |---|---|
 | UI | [`cupertino_ui`](https://pub.dev/packages/cupertino_ui) |
-| State management | [`flutter_riverpod`](https://pub.dev/packages/flutter_riverpod) |
+| State management | [`flutter_riverpod`](https://pub.dev/packages/flutter_riverpod) + [`riverpod_generator`](https://pub.dev/packages/riverpod_generator) |
 | Navigatsiya | [`go_router`](https://pub.dev/packages/go_router) |
 | Modellar | [`freezed`](https://pub.dev/packages/freezed) |
 | ID | [`uuid`](https://pub.dev/packages/uuid) (v7) |
@@ -73,7 +73,7 @@ dart format .              # Formatlash
 | 03 | [Navigatsiya](docs/lessons/03-navigation.md) | ✅ |
 | 04 | [Domain modellari](docs/lessons/04-domain-models.md) | ✅ |
 | 05 | [Database (Drift)](docs/lessons/05-database.md) | ✅ |
-| 06 | State (Riverpod) | ⏳ |
+| 06 | [State (Riverpod)](docs/lessons/06-state-riverpod.md) | ✅ |
 | 07 | Bosh ekran | ⏳ |
 | 08 | Xarajat qo'shish | ⏳ |
 | 09 | Backend: Hono + D1 | ⏳ |

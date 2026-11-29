@@ -66,10 +66,18 @@ Web: `web/sqlite3.wasm` (sqlite3 paketi versiyasi bilan bir xil release) va `web
 Testlar: `AppDatabase(NativeDatabase.memory())`; Stream testlarida poyga bo'lmasligi uchun `StreamIterator`.
 Dart 3.14 private named parameter: `new(this._db, {this._clock = DateTime.now})`, chaqiruv `clock:`.
 
+State: faqat `@riverpod` codegen (qo'lda `Provider(...)` yozilmaydi). `keepAlive: true`: db, repository, clock, idGenerator, router.
+Repository provider tipi domain interfeysi. O'qish: `presentation/providers/*_providers.dart` (Stream provider'lar);
+yozish: `*Controller` (`@riverpod class`, `FutureOr<void> build`, `AsyncValue.guard`). Vaqt `clockProvider`, ID `idGeneratorProvider` orqali.
+Oy oralig'i lokal vaqtda (`monthRangeOf`). Debug UI faqat `kDebugMode` (`package:flutter/foundation.dart` show kDebugMode).
+Testlar: `ProviderContainer.test(overrides: [...])`; autoDispose provider'ni `read(.future)` dan oldin `listen` qilish shart.
+Widget testlari: `test/helpers/pump_app.dart` `pumpHamyonApp` (xotiradagi baza). Tozalash: unmount -> `pump(100ms)` -> `db.close()`,
+aks holda test osilib qoladi. Testlarni `flutter test --timeout 30s` bilan ishga tushirish.
+
 ## Stek (reja)
 | Vazifa | Paket | Holat |
 |---|---|---|
-| State | flutter_riverpod (+ riverpod_generator) | ✅ qo'shilgan |
+| State | flutter_riverpod + riverpod_annotation/riverpod_generator (`@riverpod`) | ✅ qo'shilgan |
 | Router | go_router (StatefulShellRoute bilan tab bar) | ✅ qo'shilgan |
 | Modellar | freezed (domain'da JSON yo'q; json_serializable sync DTO'lari uchun 12-darsda) | ✅ qo'shilgan |
 | Database | drift + drift_flutter (web'da ham ishlaydi) | ✅ qo'shilgan |
@@ -99,8 +107,8 @@ Dart 3.14 private named parameter: `new(this._db, {this._clock = DateTime.now})`
 | 03 | Navigatsiya (go_router, tab bar: Bosh, Statistika, Sozlamalar) | ✅ |
 | 04 | Domain modellari (Transaction, Category; sync-ready: UUID v7, updatedAt, deletedAt) | ✅ |
 | 05 | Database (Drift, repository) | ✅ |
-| 06 | State (Riverpod) | ⏭ keyingi |
-| 07 | Bosh ekran | ⏳ |
+| 06 | State (Riverpod) | ✅ |
+| 07 | Bosh ekran | ⏭ keyingi |
 | 08 | Xarajat qo'shish (forma, iOS sheet) | ⏳ |
 | 09 | Backend: Hono + D1 + Drizzle sozlash (`server/`) | ⏳ |
 | 10 | Backend: Auth | ⏳ |
@@ -115,7 +123,7 @@ Dart 3.14 private named parameter: `new(this._db, {this._clock = DateTime.now})`
 ```bash
 flutter run -d chrome --web-port=7206   # asosiy test platformasi; o'zgarishdan keyin r (reload) yoki R (restart)
 flutter analyze
-flutter test
+flutter test --timeout 30s   # osilib qolgan test abadiy kutmasin
 dart format lib test
 dart run build_runner build   # freezed (keyin drift) kodini generatsiya qilish
 ```

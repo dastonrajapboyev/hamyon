@@ -1,0 +1,54 @@
+// =============================================================================
+// transaction_providers.dart - UI UCHUN O'QISH (QUERY) PROVIDER'LARI
+// =============================================================================
+// React Query bilan solishtirish:
+//   const { data, isLoading, error } = useQuery({ queryKey: [...], queryFn })
+//   final AsyncValue<List<Category>> cats = ref.watch(categoriesProvider());
+//
+// Farqi: bizning so'rovlar Stream. Bazada o'zgarish bo'lsa, provider yangi
+// qiymat oladi va uni `watch` qilgan widget'lar o'zi qayta chiziladi.
+// `invalidateQueries` ham, `refetch` ham kerak emas.
+// =============================================================================
+
+import 'package:hamyon/core/domain/clock.dart';
+import 'package:hamyon/core/providers/core_providers.dart';
+import 'package:hamyon/features/transactions/data/repository_providers.dart';
+import 'package:hamyon/features/transactions/domain/entities/category.dart';
+import 'package:hamyon/features/transactions/domain/entities/transaction.dart';
+import 'package:hamyon/features/transactions/domain/entities/transaction_summary.dart';
+import 'package:hamyon/features/transactions/domain/entities/transaction_type.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
+
+part 'transaction_providers.g.dart';
+
+/// Kategoriyalar (ixtiyoriy tur bo'yicha filtr).
+//
+// Parametrli provider = "family". Har bir parametr qiymati uchun alohida
+// kesh: `categoriesProvider(type: expense)` va `categoriesProvider()` -
+// ikki xil provider. React Query'da `queryKey: ['categories', type]`.
+@riverpod
+Stream<List<Category>> categories(Ref ref, {TransactionType? type}) =>
+    ref.watch(categoryRepositoryProvider).watchAll(type: type);
+
+/// Joriy oydagi operatsiyalar (yangisi birinchi).
+@riverpod
+Stream<List<Transaction>> currentMonthTransactions(Ref ref) {
+  final now = ref.watch(clockProvider)();
+  final month = monthRangeOf(now);
+  return ref
+      .watch(transactionRepositoryProvider)
+      .watchAll(from: month.start, to: month.end);
+}
+
+/// Joriy oy hisobi: daromad, xarajat, balans.
+//
+// "Derived state" - boshqa provider'dan hisoblanadi. React'dagi
+// `useMemo(() => summarize(data), [data])` ga o'xshaydi, lekin natija
+// keshlanadi va bir nechta widget o'rtasida bo'lishiladi.
+//
+// `whenData` - `AsyncValue` ichidagi ma'lumotni aylantiradi, loading va
+// error holatlari o'zgarishsiz o'tadi (Promise'dagi `.then` ga o'xshash).
+@riverpod
+AsyncValue<TransactionSummary> currentMonthSummary(Ref ref) => ref
+    .watch(currentMonthTransactionsProvider)
+    .whenData(TransactionSummary.fromTransactions);

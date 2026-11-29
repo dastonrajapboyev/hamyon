@@ -13,6 +13,8 @@ import 'package:hamyon/app/app.dart';
 import 'package:hamyon/app/router/app_router.dart';
 import 'package:hamyon/app/router/app_routes.dart';
 
+import '../../helpers/pump_app.dart';
+
 // "Sozlamalar" matni ekranda bir necha joyda bo'lishi mumkin (sarlavha,
 // orqaga tugmasi). Shuning uchun aynan tab bar ICHIDAGI yozuvni qidiramiz.
 // RTL'dagi `within(tabBar).getByText(...)` bilan bir xil.
@@ -28,10 +30,9 @@ Future<void> _tapTab(WidgetTester tester, String label) async {
   await tester.pumpAndSettle();
 }
 
-Future<void> _pumpApp(WidgetTester tester) async {
-  await tester.pumpWidget(const ProviderScope(child: HamyonApp()));
-  await tester.pumpAndSettle();
-}
+// Ilova xotiradagi baza bilan chiziladi (6-darsdan beri Sozlamalar ekrani
+// bazadan o'qiydi). Batafsil: `test/helpers/pump_app.dart`.
+Future<void> _pumpApp(WidgetTester tester) => pumpHamyonApp(tester);
 
 const _aboutText = 'Shaxsiy xarajatlar hisobi. Flutter bilan yozilgan.';
 

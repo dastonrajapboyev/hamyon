@@ -38,14 +38,16 @@ dependencies:
   flutter_riverpod: ^3.5.0 # State management
   freezed_annotation: ^3.1.0 # @freezed annotatsiyalari (immutable modellar)
   go_router: ^18.1.4 # Navigatsiya
+  riverpod_annotation: ^4.0.8 # @riverpod annotatsiyalari
   uuid: ^4.6.0 # UUID v7 ID generatori
 
 dev_dependencies:
-  build_runner: ^2.17.1 # Kod generatsiyasi (freezed, keyin drift)
+  build_runner: ^2.17.1 # Kod generatsiyasi (freezed, drift, riverpod)
   drift_dev: ^2.35.3 # Drift generatori
   flutter_test:
     sdk: flutter
   freezed: ^4.0.3 # freezed generatori
+  riverpod_generator: ^4.0.10 # @riverpod generatori
   very_good_analysis: ^11.0.0 # Qat'iy lint qoidalari
 
 # For information on the generic Dart part of this file, see the

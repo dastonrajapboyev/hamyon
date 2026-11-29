@@ -8,13 +8,13 @@
 // Ishga tushirish:  flutter test
 // =============================================================================
 
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hamyon/app/app.dart';
+
+import 'helpers/pump_app.dart';
 
 void main() {
   testWidgets("Ilova ochiladi va bosh ekran ko'rinadi", (tester) async {
-    await tester.pumpWidget(const ProviderScope(child: HamyonApp()));
+    await pumpHamyonApp(tester);
 
     expect(find.text('Hamyon'), findsOneWidget);
     expect(find.text('Joriy balans'), findsOneWidget);
