@@ -56,13 +56,23 @@ freezed + Dart 3.14: `factory({...}) = _X;` (nomsiz), `factory create(...)`, `co
 `@Assert` bo'lsa factory `const` bo'lmaydi; assert xabarida apostrof ishlatilmaydi (freezed buzadi).
 Vaqtlar UTC; `id`/`now` domain'ga tashqaridan beriladi. Generatsiya: `dart run build_runner build`, `*.freezed.dart` commit qilinadi.
 
+Database: `lib/core/database/app_database.dart` (`AppDatabase(executor)` testlar uchun, `AppDatabase.defaults()` ilova uchun).
+Jadvallar `features/<f>/data/tables/` (`@DataClassName('XRow')`), mapper'lar `data/mappers/`, `Drift*Repository` `data/repositories/`.
+Vaqt ustunlari: `integer().map(UtcDateTimeConverter())` (UTC ms); pul: `MoneyConverter`. Enum: `textEnum`.
+Filtrlarda converter ishlamaydi, ms'ga qo'lda aylantiriladi. `PRAGMA foreign_keys = ON` `beforeOpen`da.
+Default kategoriyalar qat'iy ID bilan (`default-*`), sync'da dublikat bo'lmasin.
+Sxema o'zgarsa: `schemaVersion++`, `onUpgrade`, `dart run drift_dev schema dump lib/core/database/app_database.dart drift_schemas/`.
+Web: `web/sqlite3.wasm` (sqlite3 paketi versiyasi bilan bir xil release) va `web/drift_worker.js` (drift paketidan nusxa); paket yangilansa, ular ham yangilanadi.
+Testlar: `AppDatabase(NativeDatabase.memory())`; Stream testlarida poyga bo'lmasligi uchun `StreamIterator`.
+Dart 3.14 private named parameter: `new(this._db, {this._clock = DateTime.now})`, chaqiruv `clock:`.
+
 ## Stek (reja)
 | Vazifa | Paket | Holat |
 |---|---|---|
 | State | flutter_riverpod (+ riverpod_generator) | ✅ qo'shilgan |
 | Router | go_router (StatefulShellRoute bilan tab bar) | ✅ qo'shilgan |
 | Modellar | freezed (domain'da JSON yo'q; json_serializable sync DTO'lari uchun 12-darsda) | ✅ qo'shilgan |
-| Database | drift + drift_flutter (web'da ham ishlaydi) | 5-dars |
+| Database | drift + drift_flutter (web'da ham ishlaydi) | ✅ qo'shilgan |
 | ID | uuid (v7, klientda yaratiladi) | ✅ qo'shilgan |
 | HTTP | dio | 12-dars |
 | Grafik | fl_chart | 13-dars |
@@ -88,8 +98,8 @@ Vaqtlar UTC; `id`/`now` domain'ga tashqaridan beriladi. Generatsiya: `dart run b
 | 02 | Design system (ranglar, tipografiya, spacing tokenlari, iOS komponentlar: grouped list, card, button; light/dark) | ✅ |
 | 03 | Navigatsiya (go_router, tab bar: Bosh, Statistika, Sozlamalar) | ✅ |
 | 04 | Domain modellari (Transaction, Category; sync-ready: UUID v7, updatedAt, deletedAt) | ✅ |
-| 05 | Database (Drift, repository) | ⏭ keyingi |
-| 06 | State (Riverpod) | ⏳ |
+| 05 | Database (Drift, repository) | ✅ |
+| 06 | State (Riverpod) | ⏭ keyingi |
 | 07 | Bosh ekran | ⏳ |
 | 08 | Xarajat qo'shish (forma, iOS sheet) | ⏳ |
 | 09 | Backend: Hono + D1 + Drizzle sozlash (`server/`) | ⏳ |

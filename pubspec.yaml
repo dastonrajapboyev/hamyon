@@ -31,6 +31,8 @@ dependencies:
   # Alifbo tartibida (linter talabi).
   cupertino_icons: ^1.0.8 # iOS ikonkalari (CupertinoIcons.*)
   cupertino_ui: ^1.1.7 # iOS widget'lari (Flutter 3.47+ da alohida paket)
+  drift: ^2.35.4 # SQLite ORM (type-safe so'rovlar, migratsiyalar)
+  drift_flutter: ^0.3.1 # Drift uchun platformaga mos ulanish (fayl yoki web WASM)
   flutter:
     sdk: flutter
   flutter_riverpod: ^3.5.0 # State management
@@ -40,6 +42,7 @@ dependencies:
 
 dev_dependencies:
   build_runner: ^2.17.1 # Kod generatsiyasi (freezed, keyin drift)
+  drift_dev: ^2.35.3 # Drift generatori
   flutter_test:
     sdk: flutter
   freezed: ^4.0.3 # freezed generatori

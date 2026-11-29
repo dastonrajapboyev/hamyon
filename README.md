@@ -13,7 +13,7 @@ Shaxsiy xarajatlarni hisobga olish uchun zamonaviy ilova. Dizayn toza, iOS uslub
 - [ ] Oylik statistika va grafiklar
 - [x] Light / Dark rejim
 - [ ] 3 til: O'zbek, Русский, English
-- [ ] Offline-first: internetsiz ishlaydi
+- [ ] Offline-first: internetsiz ishlaydi (lokal SQLite)
 - [ ] Cloud sinxronizatsiya
 
 ## 🏗 Arxitektura
@@ -44,6 +44,7 @@ lib/
 | Navigatsiya | [`go_router`](https://pub.dev/packages/go_router) |
 | Modellar | [`freezed`](https://pub.dev/packages/freezed) |
 | ID | [`uuid`](https://pub.dev/packages/uuid) (v7) |
+| Database | [`drift`](https://pub.dev/packages/drift) (SQLite, web'da WASM) |
 | Lint | [`very_good_analysis`](https://pub.dev/packages/very_good_analysis) |
 
 ## 🚀 Ishga tushirish
@@ -71,7 +72,7 @@ dart format .              # Formatlash
 | 02 | [Design system](docs/lessons/02-design-system.md) | ✅ |
 | 03 | [Navigatsiya](docs/lessons/03-navigation.md) | ✅ |
 | 04 | [Domain modellari](docs/lessons/04-domain-models.md) | ✅ |
-| 05 | Database (Drift) | ⏳ |
+| 05 | [Database (Drift)](docs/lessons/05-database.md) | ✅ |
 | 06 | State (Riverpod) | ⏳ |
 | 07 | Bosh ekran | ⏳ |
 | 08 | Xarajat qo'shish | ⏳ |
