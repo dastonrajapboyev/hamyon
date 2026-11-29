@@ -88,14 +88,14 @@ formatMoney(Money(1250050))                             // 12 500,50 so'm
 
 | Tafsilot | Nega |
 |---|---|
-| No-break space (` `) | Summa qatorga bo'linib ketmaydi ("4 250" / "000 so'm") |
-| Haqiqiy minus (`−`) | Tire (`-`) qisqaroq, raqamlar bilan tekis turmaydi |
+| No-break space (`\u00A0`) | Summa qatorga bo'linib ketmaydi ("4 250" / "000 so'm") |
+| Haqiqiy minus (`\u2212`) | Tire (`-`) qisqaroq, raqamlar bilan tekis turmaydi |
 | `tabularFigures` | Raqamlar bir xil kenglikda, ustunlarda tekis turadi |
 | `intl` hali yo'q | 14-darsda `NumberFormat`ga o'tamiz, funksiya nomlari o'zgarmaydi |
 
 ### ⚠️ Ko'rinmas belgilar: har doim escape
 ```dart
-const _groupSeparator = ' ';   // ✅ nima ekanligi ko'rinib turadi
+const _groupSeparator = '\u00A0';   // ✅ nima ekanligi ko'rinib turadi
 const _groupSeparator = ' ';        // ❌ bo'shliqmi, NBSP'mi? Ko'z bilan ajratib bo'lmaydi
 ```
 Bu darsda fayllarga escape o'rniga ko'rinmas belgining **o'zi** yozilib qoldi.

@@ -11,7 +11,7 @@ Shaxsiy xarajatlarni hisobga olish uchun zamonaviy ilova. Dizayn toza, iOS uslub
 
 ## ✨ Imkoniyatlar (reja)
 
-- [ ] Daromad va xarajatlarni kiritish
+- [x] Daromad va xarajatlarni kiritish
 - [ ] Kategoriyalar
 - [ ] Oylik statistika va grafiklar
 - [x] Light / Dark rejim
@@ -78,7 +78,7 @@ dart format .              # Formatlash
 | 05  | [Database (Drift)](docs/lessons/05-database.md)       | ✅    |
 | 06  | [State (Riverpod)](docs/lessons/06-state-riverpod.md) | ✅    |
 | 07  | [Bosh ekran](docs/lessons/07-home-screen.md)          | ✅    |
-| 08  | Xarajat qo'shish                                      | ⏳    |
+| 08  | [Xarajat qo'shish](docs/lessons/08-add-transaction.md) | ✅    |
 | 09  | Backend: Hono + D1                                    | ⏳    |
 | 10  | Backend: Auth                                         | ⏳    |
 | 11  | Backend: Sync API                                     | ⏳    |

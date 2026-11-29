@@ -1,0 +1,107 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'transaction_form_controller.dart';
+
+// **************************************************************************
+// RiverpodGenerator
+// **************************************************************************
+
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+
+@ProviderFor(TransactionForm)
+final transactionFormProvider = TransactionFormFamily._();
+
+final class TransactionFormProvider
+    extends $NotifierProvider<TransactionForm, TransactionDraft> {
+  TransactionFormProvider._({
+    required TransactionFormFamily super.from,
+    required TransactionType super.argument,
+  }) : super(
+         retry: null,
+         name: r'transactionFormProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$transactionFormHash();
+
+  @override
+  String toString() {
+    return r'transactionFormProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  TransactionForm create() => TransactionForm();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(TransactionDraft value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<TransactionDraft>(value),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is TransactionFormProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$transactionFormHash() => r'ef2669695db330211316810519b7a44767362a14';
+
+final class TransactionFormFamily extends $Family
+    with
+        $ClassFamilyOverride<
+          TransactionForm,
+          TransactionDraft,
+          TransactionDraft,
+          TransactionDraft,
+          TransactionType
+        > {
+  TransactionFormFamily._()
+    : super(
+        retry: null,
+        name: r'transactionFormProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  TransactionFormProvider call({required TransactionType initialType}) =>
+      TransactionFormProvider._(argument: initialType, from: this);
+
+  @override
+  String toString() => r'transactionFormProvider';
+}
+
+abstract class _$TransactionForm extends $Notifier<TransactionDraft> {
+  late final _$args = ref.$arg as TransactionType;
+  TransactionType get initialType => _$args;
+
+  TransactionDraft build({required TransactionType initialType});
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<TransactionDraft, TransactionDraft>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<TransactionDraft, TransactionDraft>,
+              TransactionDraft,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, () => build(initialType: _$args));
+  }
+}

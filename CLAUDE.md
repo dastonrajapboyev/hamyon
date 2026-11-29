@@ -78,7 +78,7 @@ aks holda test osilib qoladi. Testlarni `flutter test --timeout 30s` bilan ishga
 Formatlash: `lib/core/formatting/` (`formatMoney` + `MoneySign`, `formatDayLabel`, `formatMonthName`; 14-darsda intl'ga o'tadi).
 UI "hozir"ni `clockProvider`dan oladi. Kategoriya ikonka/rangi: `category_visuals.dart` extension (`category.icon`, `category.color`).
 Rang qoidasi: daromad `AppColors.income`, xarajat ro'yxatda `textPrimary`; qizil faqat ogohlantirish uchun.
-Ko'rinmas/o'xshash belgilar (NBSP, U+2212) kodda faqat ` ` / `−` escape bilan yoziladi.
+Ko'rinmas/o'xshash belgilar (NBSP, U+2212) kodda faqat `\u00A0` / `\u2212` escape bilan yoziladi.
 
 Ish jarayoni qoidalari:
 - Unicode matnli fayllarni (CLAUDE.md, README, darslar) Edit tool bilan tahrirlash; Python heredoc Windows'da cp1252
@@ -92,7 +92,17 @@ Deploy (web): GitHub Pages, `.github/workflows/deploy-web.yml` (main'ga push -> 
 Manzil `https://dastonrajapboyev.github.io/hamyon/`, build `--base-href /hamyon/`. CI'dagi `flutter-version` lokal SDK bilan bir xil bo'lsin.
 Git Bash'da `/hamyon/` kabi argumentlar Windows yo'liga aylanib ketadi: `MSYS_NO_PATHCONV=1 flutter build web --base-href /hamyon/`.
 Pages'da COOP/COEP header yo'q -> drift IndexedDB ishlatadi (OPFS emas); OPFS kerak bo'lsa 16-darsda Cloudflare Pages + `_headers`.
-`gh` CLI o'rnatilmagan.
+`gh` CLI o'rnatilmagan. Repo hozircha private: Pages ishlashi uchun foydalanuvchi uni public qilishi va
+Settings -> Pages -> Source: GitHub Actions ni yoqishi kerak.
+
+Formalar (8-dars): `presentation/add_transaction/` - `TransactionDraft` (freezed, nullable maydonlar) + `TransactionForm`
+(`@riverpod class`, family `initialType`) + sheet (`showCupertinoSheet(scrollableBuilder: ...)`, natija `pop(id)`).
+Summa: `AmountInputFormatter` + `parseAmount`, `maxAmountMajor` = 1 trillion. TextEditingController'lar `dispose` qilinadi.
+`CupertinoPageScaffold` ichidagi `ListView`/`CustomScrollView`ga `padding` BERMASLIK (nav bar safe area yo'qoladi);
+pastki bo'shliq oxirgi `SizedBox` bilan.
+Testlarda generic widget: `find.byWidgetPredicate((w) => w is X)` (`find.byType(X<Object>)` mos kelmaydi).
+Edit/Write tool'lari `\uXXXX` escape'larni HAQIQIY belgiga aylantirib yozadi: Dart kodida escape kerak bo'lsa,
+Python skript (`chr(92) + 'u00A0'`) bilan yozish yoki belgini `String.fromCharCode(0xA0)` bilan yasash.
 
 ## Stek (reja)
 | Vazifa | Paket | Holat |
@@ -129,8 +139,8 @@ Pages'da COOP/COEP header yo'q -> drift IndexedDB ishlatadi (OPFS emas); OPFS ke
 | 05 | Database (Drift, repository) | ✅ |
 | 06 | State (Riverpod) | ✅ |
 | 07 | Bosh ekran | ✅ |
-| 08 | Xarajat qo'shish (forma, iOS sheet) | ⏭ keyingi |
-| 09 | Backend: Hono + D1 + Drizzle sozlash (`server/`) | ⏳ |
+| 08 | Xarajat qo'shish (forma, iOS sheet) | ✅ |
+| 09 | Backend: Hono + D1 + Drizzle sozlash (`server/`) | ⏭ keyingi |
 | 10 | Backend: Auth | ⏳ |
 | 11 | Backend: Sync API (push/pull) | ⏳ |
 | 12 | Flutter'da sync (dio, offline queue) | ⏳ |

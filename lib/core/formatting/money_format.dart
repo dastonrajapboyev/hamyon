@@ -52,7 +52,7 @@ String formatMoney(
       (MoneySign.always, > 0) => '+',
       _ => '',
     })
-    ..write(_groupDigits(major));
+    ..write(groupDigits(major));
 
   if (cents != 0) {
     // `padLeft(2, '0')` - 5 -> "05" (JS'dagi `padStart`).
@@ -65,8 +65,9 @@ String formatMoney(
   return buffer.toString();
 }
 
-/// 4250000 -> "4 250 000"
-String _groupDigits(int value) {
+/// 4250000 -> "4 250 000" (no-break space bilan). Summa kiritish maydoni ham
+/// shuni ishlatadi: ekrandagi format hamma joyda bir xil.
+String groupDigits(int value) {
   final digits = value.toString();
   final buffer = StringBuffer();
   for (var i = 0; i < digits.length; i++) {

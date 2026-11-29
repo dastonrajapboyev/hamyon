@@ -8,7 +8,6 @@
 // =============================================================================
 
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hamyon/core/design_system/design_system.dart';
 import 'package:hamyon/core/formatting/date_format.dart';
@@ -18,6 +17,8 @@ import 'package:hamyon/features/home/presentation/models/day_group.dart';
 import 'package:hamyon/features/home/presentation/providers/home_feed_provider.dart';
 import 'package:hamyon/features/home/presentation/widgets/month_summary_card.dart';
 import 'package:hamyon/features/home/presentation/widgets/transaction_tile.dart';
+import 'package:hamyon/features/transactions/domain/entities/transaction_type.dart';
+import 'package:hamyon/features/transactions/presentation/add_transaction/add_transaction_sheet.dart';
 
 class HomeScreen extends ConsumerWidget {
   const new({super.key});
@@ -29,7 +30,21 @@ class HomeScreen extends ConsumerWidget {
     return CupertinoPageScaffold(
       child: CustomScrollView(
         slivers: [
-          const CupertinoSliverNavigationBar(largeTitle: Text('Hamyon')),
+          CupertinoSliverNavigationBar(
+            largeTitle: const Text('Hamyon'),
+            // O'ng yuqoridagi "+" - eng tez-tez ishlatiladigan amal (xarajat).
+            trailing: CupertinoButton(
+              padding: EdgeInsets.zero,
+              onPressed: () => showAddTransactionSheet(
+                context,
+                type: TransactionType.expense,
+              ),
+              child: const Icon(
+                CupertinoIcons.add_circled_solid,
+                semanticLabel: "Xarajat qo'shish",
+              ),
+            ),
+          ),
           const SliverToBoxAdapter(
             child: Padding(
               padding: EdgeInsets.fromLTRB(
@@ -113,10 +128,7 @@ class _EmptyFeed extends StatelessWidget {
               textAlign: TextAlign.center,
             ),
             Text(
-              kDebugMode
-                  ? "Qo'shish formasi 8-darsda. Hozircha Sozlamalar → "
-                        "Debug bo'limidan namuna qo'shing."
-                  : "Birinchi xarajatingizni qo'shing.",
+              "Yuqoridagi tugmalar bilan birinchi operatsiyangizni qo'shing.",
               style: AppTypography.subheadline.copyWith(color: secondary),
               textAlign: TextAlign.center,
             ),

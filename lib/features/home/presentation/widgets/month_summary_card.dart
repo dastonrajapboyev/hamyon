@@ -10,6 +10,8 @@ import 'package:hamyon/core/formatting/date_format.dart';
 import 'package:hamyon/core/formatting/money_format.dart';
 import 'package:hamyon/core/providers/core_providers.dart';
 import 'package:hamyon/features/transactions/domain/entities/transaction_summary.dart';
+import 'package:hamyon/features/transactions/domain/entities/transaction_type.dart';
+import 'package:hamyon/features/transactions/presentation/add_transaction/add_transaction_sheet.dart';
 import 'package:hamyon/features/transactions/presentation/providers/transaction_providers.dart';
 
 class MonthSummaryCard extends ConsumerWidget {
@@ -63,6 +65,35 @@ class MonthSummaryCard extends ConsumerWidget {
                   icon: CupertinoIcons.arrow_up_right,
                   color: AppColors.expense,
                   amount: summary.expense,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          // 8-dars: tugmalar formani ochadi. Natijani (`id`) kutish shart
+          // emas: saqlangan operatsiya Stream orqali ro'yxatga o'zi tushadi.
+          Row(
+            spacing: AppSpacing.md,
+            children: [
+              Expanded(
+                child: AppButton(
+                  label: 'Daromad',
+                  icon: CupertinoIcons.add,
+                  variant: AppButtonVariant.secondary,
+                  onPressed: () => showAddTransactionSheet(
+                    context,
+                    type: TransactionType.income,
+                  ),
+                ),
+              ),
+              Expanded(
+                child: AppButton(
+                  label: 'Xarajat',
+                  icon: CupertinoIcons.add,
+                  onPressed: () => showAddTransactionSheet(
+                    context,
+                    type: TransactionType.expense,
+                  ),
                 ),
               ),
             ],
