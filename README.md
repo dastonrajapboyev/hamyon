@@ -3,6 +3,9 @@
 Shaxsiy xarajatlarni hisobga olish uchun zamonaviy ilova. Dizayn toza, iOS uslubida.
 **Bitta kod bazadan** iOS, Android, Web, Windows, macOS va Linux uchun ishlaydi.
 
+🌐 **Web demo:** https://dastonrajapboyev.github.io/hamyon/
+(har `main`ga push'da [GitHub Actions](.github/workflows/deploy-web.yml) orqali avtomatik yangilanadi)
+
 > Loyiha bir vaqtning o'zida **Flutter darsligi** ham: har bir bosqich
 > [`docs/lessons/`](docs/lessons/) papkasida batafsil tushuntirilgan.
 

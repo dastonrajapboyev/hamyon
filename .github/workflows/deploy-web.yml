@@ -1,0 +1,73 @@
+# =============================================================================
+# deploy-web.yml - WEB VERSIYANI GITHUB PAGES'GA CHIQARISH
+# =============================================================================
+# Har `main`ga push'da: analyze -> test -> build -> deploy.
+# Natija: https://dastonrajapboyev.github.io/hamyon/
+#
+# Bir martalik sozlash (GitHub'da):
+#   Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
+#   Bepul tarifda Pages faqat PUBLIC repo uchun ishlaydi.
+#
+# Eslatma: kod generatsiyasi (freezed, drift, riverpod) fayllari repoda
+# commit qilingan, shuning uchun CI'da build_runner ishga tushirilmaydi.
+# =============================================================================
+
+name: Deploy web (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+  # Actions sahifasidan qo'lda ishga tushirish tugmasi.
+  workflow_dispatch:
+
+# Pages'ga deploy qilish uchun kerakli minimal ruxsatlar.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Ketma-ket ikki push bo'lsa, eskisi bekor qilinadi, faqat oxirgisi deploy bo'ladi.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Lokal SDK bilan AYNAN bir xil versiya (CLAUDE.md: Flutter 3.50 / Dart 3.14).
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.1
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+
+      # Sifat tekshiruvi: xato bo'lsa deploy qilinmaydi.
+      - run: flutter analyze
+      - run: flutter test --timeout 30s
+
+      # Project Pages manzili `/<repo>/` da, shuning uchun base-href shart.
+      - run: flutter build web --release --base-href /hamyon/
+
+      # Router URL'lari hozircha `#/...` (hash) ko'rinishida, shuning uchun
+      # 404 sahifa shart emas. Lekin `#`siz URL'ga o'tganda (16-dars) ham
+      # ishlashi uchun SPA fallback: noma'lum yo'lda index.html beriladi.
+      - run: cp build/web/index.html build/web/404.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

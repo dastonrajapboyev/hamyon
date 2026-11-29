@@ -88,6 +88,12 @@ Ish jarayoni qoidalari:
   IDE formatlashi) va `flutter_*.png` skrinshotlar so'ralmasa commit'ga kirmasin.
 - Foydalanuvchining `flutter run` jarayonini (`run -d chrome`) to'xtatmaslik; faqat o'zim ochgan PID'larni.
 
+Deploy (web): GitHub Pages, `.github/workflows/deploy-web.yml` (main'ga push -> analyze, test, build, deploy).
+Manzil `https://dastonrajapboyev.github.io/hamyon/`, build `--base-href /hamyon/`. CI'dagi `flutter-version` lokal SDK bilan bir xil bo'lsin.
+Git Bash'da `/hamyon/` kabi argumentlar Windows yo'liga aylanib ketadi: `MSYS_NO_PATHCONV=1 flutter build web --base-href /hamyon/`.
+Pages'da COOP/COEP header yo'q -> drift IndexedDB ishlatadi (OPFS emas); OPFS kerak bo'lsa 16-darsda Cloudflare Pages + `_headers`.
+`gh` CLI o'rnatilmagan.
+
 ## Stek (reja)
 | Vazifa | Paket | Holat |
 |---|---|---|
