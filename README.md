@@ -42,6 +42,8 @@ lib/
 | UI | [`cupertino_ui`](https://pub.dev/packages/cupertino_ui) |
 | State management | [`flutter_riverpod`](https://pub.dev/packages/flutter_riverpod) |
 | Navigatsiya | [`go_router`](https://pub.dev/packages/go_router) |
+| Modellar | [`freezed`](https://pub.dev/packages/freezed) |
+| ID | [`uuid`](https://pub.dev/packages/uuid) (v7) |
 | Lint | [`very_good_analysis`](https://pub.dev/packages/very_good_analysis) |
 
 ## 🚀 Ishga tushirish
@@ -68,7 +70,7 @@ dart format .              # Formatlash
 | 01 | [Loyiha sozlamalari](docs/lessons/01-setup.md) | ✅ |
 | 02 | [Design system](docs/lessons/02-design-system.md) | ✅ |
 | 03 | [Navigatsiya](docs/lessons/03-navigation.md) | ✅ |
-| 04 | Domain modellari | ⏳ |
+| 04 | [Domain modellari](docs/lessons/04-domain-models.md) | ✅ |
 | 05 | Database (Drift) | ⏳ |
 | 06 | State (Riverpod) | ⏳ |
 | 07 | Bosh ekran | ⏳ |

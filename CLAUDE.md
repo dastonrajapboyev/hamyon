@@ -50,14 +50,20 @@ Named konstruktor Dart 3.14'da: `const new primary(...)` (nuqtasiz).
 Router: `lib/app/router/` (`AppRoutes` yo'l konstantalari, `routerProvider` - Riverpod `Provider<GoRouter>`).
 Tab bar: `StatefulShellRoute.indexedStack` + `lib/app/shell/app_shell.dart`. Navigatsiya asosan `context.go`.
 
+Domain: `lib/core/domain/` (`Money` extension type - tiyinda int, `Syncable`, `IdGenerator`/UUID v7),
+`lib/features/transactions/domain/` (`Transaction`, `Category`, `TransactionType`, repository interfeyslari).
+freezed + Dart 3.14: `factory({...}) = _X;` (nomsiz), `factory create(...)`, `const new _();`.
+`@Assert` bo'lsa factory `const` bo'lmaydi; assert xabarida apostrof ishlatilmaydi (freezed buzadi).
+Vaqtlar UTC; `id`/`now` domain'ga tashqaridan beriladi. Generatsiya: `dart run build_runner build`, `*.freezed.dart` commit qilinadi.
+
 ## Stek (reja)
 | Vazifa | Paket | Holat |
 |---|---|---|
 | State | flutter_riverpod (+ riverpod_generator) | ✅ qo'shilgan |
 | Router | go_router (StatefulShellRoute bilan tab bar) | ✅ qo'shilgan |
-| Modellar | freezed + json_serializable | 4-dars |
+| Modellar | freezed (domain'da JSON yo'q; json_serializable sync DTO'lari uchun 12-darsda) | ✅ qo'shilgan |
 | Database | drift + drift_flutter (web'da ham ishlaydi) | 5-dars |
-| ID | uuid (v7, klientda yaratiladi) | 4-dars |
+| ID | uuid (v7, klientda yaratiladi) | ✅ qo'shilgan |
 | HTTP | dio | 12-dars |
 | Grafik | fl_chart | 13-dars |
 | Tarjima | flutter_localizations + ARB (uz/ru/en) | 14-dars |
@@ -81,8 +87,8 @@ Tab bar: `StatefulShellRoute.indexedStack` + `lib/app/shell/app_shell.dart`. Nav
 | 01 | Loyiha sozlamalari | ✅ |
 | 02 | Design system (ranglar, tipografiya, spacing tokenlari, iOS komponentlar: grouped list, card, button; light/dark) | ✅ |
 | 03 | Navigatsiya (go_router, tab bar: Bosh, Statistika, Sozlamalar) | ✅ |
-| 04 | Domain modellari (Transaction, Category; sync-ready: UUID v7, updatedAt, deletedAt) | ⏭ keyingi |
-| 05 | Database (Drift, repository) | ⏳ |
+| 04 | Domain modellari (Transaction, Category; sync-ready: UUID v7, updatedAt, deletedAt) | ✅ |
+| 05 | Database (Drift, repository) | ⏭ keyingi |
 | 06 | State (Riverpod) | ⏳ |
 | 07 | Bosh ekran | ⏳ |
 | 08 | Xarajat qo'shish (forma, iOS sheet) | ⏳ |
@@ -97,9 +103,10 @@ Tab bar: `StatefulShellRoute.indexedStack` + `lib/app/shell/app_shell.dart`. Nav
 
 ## Buyruqlar
 ```bash
-flutter run -d chrome     # hozircha asosiy test platformasi
+flutter run -d chrome --web-port=7206   # asosiy test platformasi; o'zgarishdan keyin r (reload) yoki R (restart)
 flutter analyze
 flutter test
 dart format lib test
+dart run build_runner build   # freezed (keyin drift) kodini generatsiya qilish
 ```
 Muhit: Android SDK va Visual Studio (C++) hali o'rnatilmagan, hozircha faqat Chrome ishlaydi.
