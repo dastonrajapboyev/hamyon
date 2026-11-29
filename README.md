@@ -11,7 +11,7 @@ Shaxsiy xarajatlarni hisobga olish uchun zamonaviy ilova. Dizayn toza, iOS uslub
 - [ ] Daromad va xarajatlarni kiritish
 - [ ] Kategoriyalar
 - [ ] Oylik statistika va grafiklar
-- [ ] Light / Dark rejim
+- [x] Light / Dark rejim
 - [ ] 3 til: O'zbek, Русский, English
 - [ ] Offline-first: internetsiz ishlaydi
 - [ ] Cloud sinxronizatsiya
@@ -66,7 +66,7 @@ dart format .              # Formatlash
 | # | Mavzu | Holat |
 |---|---|---|
 | 01 | [Loyiha sozlamalari](docs/lessons/01-setup.md) | ✅ |
-| 02 | Design system | ⏳ |
+| 02 | [Design system](docs/lessons/02-design-system.md) | ✅ |
 | 03 | Navigatsiya | ⏳ |
 | 04 | Domain modellari | ⏳ |
 | 05 | Database (Drift) | ⏳ |

@@ -42,6 +42,11 @@ lib/
 ```
 Bog'liqlik: `presentation → domain ← data`. `domain` sof Dart (Flutter importsiz).
 
+Design system: `lib/core/design_system/` (tokenlar `AppColors`, `AppSpacing`, `AppRadius`,
+`AppTypography`; widget'lar `AppButton`, `AppCard`, `AppSection`, `AppIconBadge`).
+Widget'larda xom `Color(...)`/raqamli padding yozilmaydi, faqat tokenlar.
+Named konstruktor Dart 3.14'da: `const new primary(...)` (nuqtasiz).
+
 ## Stek (reja)
 | Vazifa | Paket | Holat |
 |---|---|---|
@@ -62,8 +67,8 @@ Bog'liqlik: `presentation → domain ← data`. `domain` sof Dart (Flutter impor
 | # | Mavzu | Holat |
 |---|---|---|
 | 01 | Loyiha sozlamalari | ✅ |
-| 02 | Design system (ranglar, tipografiya, spacing tokenlari, iOS komponentlar: grouped list, card, button; light/dark) | ⏭ keyingi |
-| 03 | Navigatsiya (go_router, tab bar: Bosh, Statistika, Sozlamalar) | ⏳ |
+| 02 | Design system (ranglar, tipografiya, spacing tokenlari, iOS komponentlar: grouped list, card, button; light/dark) | ✅ |
+| 03 | Navigatsiya (go_router, tab bar: Bosh, Statistika, Sozlamalar) | ⏭ keyingi |
 | 04 | Domain modellari (Transaction, Category) | ⏳ |
 | 05 | Database (Drift, repository) | ⏳ |
 | 06 | State (Riverpod) | ⏳ |

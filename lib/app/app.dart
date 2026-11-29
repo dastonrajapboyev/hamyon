@@ -2,11 +2,11 @@
 // app.dart - ROOT WIDGET
 // =============================================================================
 // React'dagi <App /> komponenti. Ilova darajasidagi narsalar shu yerda:
-// tema (ranglar), til, router. Hozircha minimal - 2- va 3-darslarda
-// design system va router qo'shamiz.
+// tema (ranglar), til, router. 2-darsda tema ulandi, router 3-darsda.
 // =============================================================================
 
 import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:hamyon/core/design_system/design_system.dart';
 import 'package:hamyon/features/home/presentation/home_screen.dart';
 
 /// Ilovaning root widget'i.
@@ -47,6 +47,10 @@ class HamyonApp extends StatelessWidget {
 
       // O'ng yuqoridagi qizil "DEBUG" yozuvini yashiradi.
       debugShowCheckedModeBanner: false,
+
+      // Design system temasi: brend rangi, fon. Pastdagi hamma
+      // Cupertino widget'lar shu temani oladi (React'dagi ThemeProvider).
+      theme: AppTheme.theme,
 
       // Vaqtinchalik: router 3-darsda qo'shiladi.
       home: HomeScreen(),

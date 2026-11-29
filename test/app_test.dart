@@ -13,15 +13,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hamyon/app/app.dart';
 
 void main() {
-  // `testWidgets` - widget testi. `tester` orqali ekranni boshqaramiz.
-  // Matn ichida `'` bo'lsa, tashqi qo'shtirnoqni `"` qilamiz.
-  testWidgets("Ilova ochiladi va sarlavha ko'rinadi", (tester) async {
-    // `pumpWidget` - widget'ni test "ekrani"ga chizadi (RTL'dagi render).
+  testWidgets("Ilova ochiladi va bosh ekran ko'rinadi", (tester) async {
     await tester.pumpWidget(const ProviderScope(child: HamyonApp()));
 
-    // `find.text` - RTL'dagi `screen.getByText`.
-    // `findsOneWidget` - aynan bitta topilishi kerak.
     expect(find.text('Hamyon'), findsOneWidget);
-    expect(find.text('Xush kelibsiz!'), findsOneWidget);
+    expect(find.text('Joriy balans'), findsOneWidget);
   });
 }
