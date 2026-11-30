@@ -81,6 +81,14 @@ class TransactionsController extends _$TransactionsController {
     return updated.id;
   }
 
+  /// O'chirilgan operatsiyani qaytaradi (soft delete'ning foydasi: yozuv
+  /// bazada turibdi, faqat `deletedAt` tozalanadi).
+  Future<void> restore(Transaction deleted) => _run(
+    () => ref
+        .read(transactionRepositoryProvider)
+        .save(deleted.restore(ref.read(clockProvider)())),
+  );
+
   Future<void> delete(String id) =>
       _run(() => ref.read(transactionRepositoryProvider).delete(id));
 

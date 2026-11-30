@@ -79,4 +79,10 @@ abstract class Transaction with _$Transaction implements Syncable {
     final utcNow = now.toUtc();
     return copyWith(deletedAt: utcNow, updatedAt: utcNow);
   }
+
+  /// O'chirishni bekor qilish ("Qaytarish"). `updatedAt` yana yangilanadi:
+  /// sync'da qayta tiklash o'chirishdan KEYIN bo'lgani ko'rinsin
+  /// (last-write-wins).
+  Transaction restore(DateTime now) =>
+      copyWith(deletedAt: null, updatedAt: now.toUtc());
 }

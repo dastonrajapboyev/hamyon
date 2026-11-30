@@ -35,6 +35,7 @@ import 'package:hamyon/features/transactions/presentation/add_transaction/catego
 import 'package:hamyon/features/transactions/presentation/add_transaction/transaction_draft.dart';
 import 'package:hamyon/features/transactions/presentation/add_transaction/transaction_form_controller.dart';
 import 'package:hamyon/features/transactions/presentation/providers/transactions_controller.dart';
+import 'package:hamyon/features/transactions/presentation/undo_delete.dart';
 
 /// Yangi operatsiya. Saqlansa - uning ID'si, aks holda `null`.
 Future<String?> showAddTransactionSheet(
@@ -165,33 +166,13 @@ class _TransactionSheetState extends ConsumerState<TransactionSheet> {
     final editing = widget.editing;
     if (editing == null) return;
 
-    // Qaytarib bo'lmaydigan amal - avval so'raymiz. iOS'da buning uchun
-    // pastdan chiqadigan "action sheet" ishlatiladi.
-    final confirmed = await showCupertinoModalPopup<bool>(
-      context: context,
-      builder: (context) => _NarrowPopup(
-        child: CupertinoActionSheet(
-          title: const Text("Operatsiya o'chirilsinmi?"),
-          message: const Text("Bu amalni ortga qaytarib bo'lmaydi."),
-          actions: [
-            CupertinoActionSheetAction(
-              isDestructiveAction: true,
-              onPressed: () => Navigator.of(context).pop(true),
-              child: const Text("O'chirish"),
-            ),
-          ],
-          cancelButton: CupertinoActionSheetAction(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Bekor qilish'),
-          ),
-        ),
-      ),
-    );
-    if (confirmed != true || !mounted) return;
-
+    // Tasdiq so'ramaymiz: o'chirish darhol, keyin 4 soniya "Qaytarish"
+    // (`showDeletedToast`). Soft delete tufayli yozuv bazada qoladi.
     await ref.read(transactionsControllerProvider.notifier).delete(editing.id);
     unawaited(HapticFeedback.mediumImpact());
     if (!mounted) return;
+    // Toast ilova darajasidagi qatlamda: sheet yopilsa ham ko'rinib turadi.
+    showDeletedToast(context, editing);
     Navigator.of(context).pop();
   }
 

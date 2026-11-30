@@ -112,14 +112,88 @@ final class CategoriesFamily extends $Family
   String toString() => r'categoriesProvider';
 }
 
-/// Joriy oydagi operatsiyalar (yangisi birinchi).
+/// Bosh ekranda ko'rsatilayotgan oy: oyning 1-kuni, 00:00, lokal vaqtda.
+//
+// `@riverpod class` - o'zgaradigan holat (React'dagi `useState`, lekin
+// global: hero kartochka va ro'yxat bir xil oyni ko'radi). Boshlang'ich
+// qiymat - joriy oy.
 
-@ProviderFor(currentMonthTransactions)
-final currentMonthTransactionsProvider = CurrentMonthTransactionsProvider._();
+@ProviderFor(SelectedMonth)
+final selectedMonthProvider = SelectedMonthProvider._();
 
-/// Joriy oydagi operatsiyalar (yangisi birinchi).
+/// Bosh ekranda ko'rsatilayotgan oy: oyning 1-kuni, 00:00, lokal vaqtda.
+//
+// `@riverpod class` - o'zgaradigan holat (React'dagi `useState`, lekin
+// global: hero kartochka va ro'yxat bir xil oyni ko'radi). Boshlang'ich
+// qiymat - joriy oy.
+final class SelectedMonthProvider
+    extends $NotifierProvider<SelectedMonth, DateTime> {
+  /// Bosh ekranda ko'rsatilayotgan oy: oyning 1-kuni, 00:00, lokal vaqtda.
+  //
+  // `@riverpod class` - o'zgaradigan holat (React'dagi `useState`, lekin
+  // global: hero kartochka va ro'yxat bir xil oyni ko'radi). Boshlang'ich
+  // qiymat - joriy oy.
+  SelectedMonthProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'selectedMonthProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
-final class CurrentMonthTransactionsProvider
+  @override
+  String debugGetCreateSourceHash() => _$selectedMonthHash();
+
+  @$internal
+  @override
+  SelectedMonth create() => SelectedMonth();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(DateTime value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<DateTime>(value),
+    );
+  }
+}
+
+String _$selectedMonthHash() => r'ad5d52afd0bff7bbbd94cbbbc9677fb7f531f864';
+
+/// Bosh ekranda ko'rsatilayotgan oy: oyning 1-kuni, 00:00, lokal vaqtda.
+//
+// `@riverpod class` - o'zgaradigan holat (React'dagi `useState`, lekin
+// global: hero kartochka va ro'yxat bir xil oyni ko'radi). Boshlang'ich
+// qiymat - joriy oy.
+
+abstract class _$SelectedMonth extends $Notifier<DateTime> {
+  DateTime build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<DateTime, DateTime>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<DateTime, DateTime>,
+              DateTime,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}
+
+/// Tanlangan oydagi operatsiyalar (yangisi birinchi).
+
+@ProviderFor(selectedMonthTransactions)
+final selectedMonthTransactionsProvider = SelectedMonthTransactionsProvider._();
+
+/// Tanlangan oydagi operatsiyalar (yangisi birinchi).
+
+final class SelectedMonthTransactionsProvider
     extends
         $FunctionalProvider<
           AsyncValue<List<Transaction>>,
@@ -129,20 +203,20 @@ final class CurrentMonthTransactionsProvider
     with
         $FutureModifier<List<Transaction>>,
         $StreamProvider<List<Transaction>> {
-  /// Joriy oydagi operatsiyalar (yangisi birinchi).
-  CurrentMonthTransactionsProvider._()
+  /// Tanlangan oydagi operatsiyalar (yangisi birinchi).
+  SelectedMonthTransactionsProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'currentMonthTransactionsProvider',
+        name: r'selectedMonthTransactionsProvider',
         isAutoDispose: true,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$currentMonthTransactionsHash();
+  String debugGetCreateSourceHash() => _$selectedMonthTransactionsHash();
 
   @$internal
   @override
@@ -152,14 +226,14 @@ final class CurrentMonthTransactionsProvider
 
   @override
   Stream<List<Transaction>> create(Ref ref) {
-    return currentMonthTransactions(ref);
+    return selectedMonthTransactions(ref);
   }
 }
 
-String _$currentMonthTransactionsHash() =>
-    r'1718d1a7e9ee83117314981fb35bb114aea4eece';
+String _$selectedMonthTransactionsHash() =>
+    r'f607e57dc3564b3693281d25eb272d02e238c399';
 
-/// Joriy oy hisobi: daromad, xarajat, balans.
+/// Tanlangan oy hisobi: daromad, xarajat, balans.
 //
 // "Derived state" - boshqa provider'dan hisoblanadi. React'dagi
 // `useMemo(() => summarize(data), [data])` ga o'xshaydi, lekin natija
@@ -168,10 +242,10 @@ String _$currentMonthTransactionsHash() =>
 // `whenData` - `AsyncValue` ichidagi ma'lumotni aylantiradi, loading va
 // error holatlari o'zgarishsiz o'tadi (Promise'dagi `.then` ga o'xshash).
 
-@ProviderFor(currentMonthSummary)
-final currentMonthSummaryProvider = CurrentMonthSummaryProvider._();
+@ProviderFor(selectedMonthSummary)
+final selectedMonthSummaryProvider = SelectedMonthSummaryProvider._();
 
-/// Joriy oy hisobi: daromad, xarajat, balans.
+/// Tanlangan oy hisobi: daromad, xarajat, balans.
 //
 // "Derived state" - boshqa provider'dan hisoblanadi. React'dagi
 // `useMemo(() => summarize(data), [data])` ga o'xshaydi, lekin natija
@@ -180,7 +254,7 @@ final currentMonthSummaryProvider = CurrentMonthSummaryProvider._();
 // `whenData` - `AsyncValue` ichidagi ma'lumotni aylantiradi, loading va
 // error holatlari o'zgarishsiz o'tadi (Promise'dagi `.then` ga o'xshash).
 
-final class CurrentMonthSummaryProvider
+final class SelectedMonthSummaryProvider
     extends
         $FunctionalProvider<
           AsyncValue<TransactionSummary>,
@@ -188,7 +262,7 @@ final class CurrentMonthSummaryProvider
           AsyncValue<TransactionSummary>
         >
     with $Provider<AsyncValue<TransactionSummary>> {
-  /// Joriy oy hisobi: daromad, xarajat, balans.
+  /// Tanlangan oy hisobi: daromad, xarajat, balans.
   //
   // "Derived state" - boshqa provider'dan hisoblanadi. React'dagi
   // `useMemo(() => summarize(data), [data])` ga o'xshaydi, lekin natija
@@ -196,19 +270,19 @@ final class CurrentMonthSummaryProvider
   //
   // `whenData` - `AsyncValue` ichidagi ma'lumotni aylantiradi, loading va
   // error holatlari o'zgarishsiz o'tadi (Promise'dagi `.then` ga o'xshash).
-  CurrentMonthSummaryProvider._()
+  SelectedMonthSummaryProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'currentMonthSummaryProvider',
+        name: r'selectedMonthSummaryProvider',
         isAutoDispose: true,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$currentMonthSummaryHash();
+  String debugGetCreateSourceHash() => _$selectedMonthSummaryHash();
 
   @$internal
   @override
@@ -218,7 +292,7 @@ final class CurrentMonthSummaryProvider
 
   @override
   AsyncValue<TransactionSummary> create(Ref ref) {
-    return currentMonthSummary(ref);
+    return selectedMonthSummary(ref);
   }
 
   /// {@macro riverpod.override_with_value}
@@ -232,5 +306,5 @@ final class CurrentMonthSummaryProvider
   }
 }
 
-String _$currentMonthSummaryHash() =>
-    r'e9e77acf062ac5a387eba9e3eb379a97d69beab0';
+String _$selectedMonthSummaryHash() =>
+    r'4ec54df15e7bc3008d996bd75d12c8ad0ee444fe';

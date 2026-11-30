@@ -54,4 +54,4 @@ final class HomeFeedProvider
   }
 }
 
-String _$homeFeedHash() => r'7dc3fb6757086e5711d536d6d760ad7ee21edcfb';
+String _$homeFeedHash() => r'e9ecf3a0375a1eb3e10dc18ac1dcf58c469277a7';

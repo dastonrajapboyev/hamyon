@@ -27,7 +27,7 @@ class DatabaseDebugSection extends ConsumerWidget {
     final categories = ref.watch(
       categoriesProvider(type: TransactionType.expense),
     );
-    final summary = ref.watch(currentMonthSummaryProvider);
+    final summary = ref.watch(selectedMonthSummaryProvider);
     final isSaving = ref.watch(transactionsControllerProvider).isLoading;
 
     return AppSection(

@@ -139,6 +139,17 @@ abstract final class AppColors {
   /// Keng ekranda oyna (dialog) ortidagi xiralashtiruvchi qatlam.
   static const Color scrim = Color(0x66000000);
 
+  /// Pastdagi qisqa xabar (toast) foni: har ikki rejimda to'q, kontentdan
+  /// keskin ajralib tursin (iOS/Android "snackbar" uslubi).
+  static const CupertinoDynamicColor toast =
+      CupertinoDynamicColor.withBrightness(
+        color: Color(0xFF1C1D24),
+        darkColor: Color(0xFF2E2F3A),
+      );
+
+  /// Toast ichidagi amal tugmasi (to'q fonda o'qiladigan och ko'k).
+  static const Color toastAction = Color(0xFF8FB0FF);
+
   /// Suzib turgan oynalar soyasi.
   static const Color shadow = Color(0x40000000);
 }

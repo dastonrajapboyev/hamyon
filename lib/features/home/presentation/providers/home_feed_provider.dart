@@ -14,7 +14,7 @@ part 'home_feed_provider.g.dart';
 
 @riverpod
 AsyncValue<List<DayGroup>> homeFeed(Ref ref) {
-  final transactions = ref.watch(currentMonthTransactionsProvider);
+  final transactions = ref.watch(selectedMonthTransactionsProvider);
   final categories = ref.watch(categoriesProvider());
 
   // Ikki `AsyncValue`ni bitta `switch`da birlashtiramiz (record pattern).

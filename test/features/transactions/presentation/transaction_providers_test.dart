@@ -56,7 +56,7 @@ void main() {
   TransactionsController controller() =>
       container.read(transactionsControllerProvider.notifier);
 
-  /// `currentMonthSummaryProvider` shartga mos qiymat berguncha kutadi.
+  /// `selectedMonthSummaryProvider` shartga mos qiymat berguncha kutadi.
   //
   // Stream'dan keladigan qiymatlar asinxron, shuning uchun "keyingi
   // qiymatni" kutish kerak. `container.listen` - provider'ga obuna
@@ -65,7 +65,7 @@ void main() {
     bool Function(TransactionSummary summary) test,
   ) {
     final completer = Completer<TransactionSummary>();
-    final sub = container.listen(currentMonthSummaryProvider, (_, next) {
+    final sub = container.listen(selectedMonthSummaryProvider, (_, next) {
       if (next case AsyncData(:final value) when test(value)) {
         if (!completer.isCompleted) completer.complete(value);
       }

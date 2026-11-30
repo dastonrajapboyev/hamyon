@@ -249,6 +249,34 @@ responsive `<Dialog>` / `<Drawer>` almashinuviga o'xshaydi.
 - Sana tanlagichda **"Tayyor"** tugmasi. Desktop'da pastki panellar
   butun oyna bo'ylab cho'zilmaydi.
 
+### Surib o'chirish va "Qaytarish"
+- Qatorni **chapga surish** - o'chirish (`Dismissible`). Tasdiq so'ralmaydi:
+  buning o'rniga pastda 4 soniyalik **"Operatsiya o'chirildi · Qaytarish"**
+  xabari (`showAppToast`). Gmail/iOS Mail uslubi: kamroq bosish, xatoni
+  tuzatish mumkin. Tahrirlash oynasidagi "O'chirish" ham xuddi shunday.
+- "Qaytarish" ishlashining sababi - **soft delete** (5-dars): yozuv bazada
+  turibdi, `Transaction.restore` faqat `deletedAt`ni tozalaydi va
+  `updatedAt`ni yangilaydi.
+- `Dismissible` surilgan qator darhol daraxtdan chiqishini talab qiladi,
+  baza esa asinxron. Shuning uchun bosh ekran qatorni baza yangilanguncha
+  o'zi yashiradi (`_pendingDeletes`, "optimistic update").
+- Toast `Overlay` orqali chiziladi (React'dagi `createPortal`). U ilova
+  darajasida turadi, shuning uchun sheet yopilsa ham ko'rinadi.
+
+| React | Flutter |
+|---|---|
+| `createPortal(<Toast/>, document.body)` | `Overlay.of(context, rootOverlay: true).insert(entry)` |
+| `setTimeout` + cleanup | `Timer` + `dispose()`da `cancel()` |
+| React Query `onMutate` (optimistic) | `_pendingDeletes` + `setState` |
+
+### Oylar orasida o'tish
+- Balans kartochkasida **‹ ›** tugmalari. Tanlangan oy - `SelectedMonth`
+  (`@riverpod class`). Provider'lar nomi `currentMonth*` dan
+  `selectedMonth*` ga o'zgardi: endi ular har doim ham joriy oy emas.
+- Kelajakdagi oyga o'tib bo'lmaydi (tugma xiralashadi). Boshqa yil bo'lsa,
+  yil ham yoziladi: "Dekabr 2025 balansi". Sarlavhani bosish joriy oyga
+  qaytaradi.
+
 ## 📝 Topshiriq
 
 1. ~~**Tahrirlash**~~ va 2. ~~**O'chirish**~~: kodda bajarildi (yuqoridagi

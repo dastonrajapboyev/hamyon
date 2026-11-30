@@ -122,6 +122,10 @@ Settings -> Pages -> Source: GitHub Actions ni yoqishi kerak.
 
 Tahrirlash: `showEditTransactionSheet(context, tx)`, `TransactionForm(initialType, editing: tx)`, `TransactionsController.edit`
 (`copyWith` + `updatedAt`, `id`/`createdAt` o'zgarmaydi). 8-dars topshirig'ining 1-2 bandlari shu bilan bajarilgan.
+O'chirish tasdiqsiz + "Qaytarish" toast (`showDeletedToast` -> `showAppToast`, `TransactionsController.restore`).
+Ro'yxatda `Dismissible` + `HomeScreen._pendingDeletes` (optimistic). HomeScreen `transactionsControllerProvider`ni
+`ref.listen` qilib tirik ushlaydi (toast'dagi undo shunga tayanadi). Toast testlarida timer tugashi uchun `pump(5s)`.
+Oy: `selectedMonthProvider` (`SelectedMonth`), `selectedMonthTransactions/SummaryProvider` (avvalgi `currentMonth*`).
 Formalar (8-dars): `presentation/add_transaction/` - `TransactionDraft` (freezed, nullable maydonlar) + `TransactionForm`
 (`@riverpod class`, family `initialType`) + sheet (`showCupertinoSheet(scrollableBuilder: ...)`, natija `pop(id)`).
 Summa: `AmountInputFormatter` + `parseAmount`, `maxAmountMajor` = 1 trillion. TextEditingController'lar `dispose` qilinadi.

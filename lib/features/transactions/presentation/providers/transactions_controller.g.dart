@@ -34,7 +34,7 @@ final class TransactionsControllerProvider
 }
 
 String _$transactionsControllerHash() =>
-    r'9eaaa7f47dd792bcc0e8b8e5b7e485e7d968e47b';
+    r'3858e565dbe78b1d608b0a9a35036affd9bff1f1';
 
 abstract class _$TransactionsController extends $AsyncNotifier<void> {
   FutureOr<void> build();

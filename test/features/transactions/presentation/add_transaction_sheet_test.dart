@@ -196,31 +196,24 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    testWidgets("o'chirish tasdiqdan keyin bajariladi", (tester) async {
+    testWidgets("o'chirish: sheet yopiladi, \"Qaytarish\" qayta tiklaydi", (
+      tester,
+    ) async {
       await pumpWithTaxi(tester);
 
       await tester.tap(find.text('Taksi'));
       await tester.pumpAndSettle();
       await tapDelete(tester);
 
-      // Avval tasdiqlash so'raladi. Bekor qilinsa - hech narsa bo'lmaydi.
-      expect(find.text("Operatsiya o'chirilsinmi?"), findsOneWidget);
-      final sheet = find.byType(CupertinoActionSheet);
-      await tester.tap(
-        find.descendant(of: sheet, matching: find.text('Bekor qilish')),
-      );
-      await tester.pumpAndSettle();
-      expect(find.text('Tahrirlash'), findsOneWidget);
-
-      await tapDelete(tester);
-      await tester.tap(
-        find.descendant(of: sheet, matching: find.text("O'chirish")),
-      );
-      await tester.pumpAndSettle();
-
+      // Tasdiq so'ralmaydi: darhol o'chadi, pastda toast chiqadi.
       expect(find.text('Tahrirlash'), findsNothing);
       expect(find.text('Taksi'), findsNothing);
-      expect(find.text("Bu oyda hali operatsiya yo'q"), findsOneWidget);
+      expect(find.text("Operatsiya o'chirildi"), findsOneWidget);
+
+      await tester.tap(find.text('Qaytarish'));
+      await tester.pumpAndSettle();
+      expect(find.text('Taksi'), findsOneWidget);
+      expect(find.text("Operatsiya o'chirildi"), findsNothing);
     });
   });
 }
