@@ -206,3 +206,63 @@ flutter test
 4. Chrome DevTools orqali dark rejimni yoqing va ekran to'g'ri ko'rinishini tekshiring.
 5. ⭐ `AppCard`ga ixtiyoriy `onTap` parametri qo'shing (`GestureDetector` bilan).
    Unga test yozing.
+
+---
+
+## 🔄 Yangilanish: dizaynni qayta ko'rib chiqish (8-darsdan keyin)
+
+Ilova haqiqiy ma'lumot bilan ishlay boshlaganda kamchiliklar ko'rindi.
+Design system aynan shu uchun kerak: o'zgarishlar asosan **tokenlar** va
+**bir nechta widget**da qilindi, ekranlar deyarli o'zgarmadi.
+
+| Muammo | Sabab | Yechim |
+|---|---|---|
+| Dark rejimda sheet ochilganda **oq fon** | Sheet orqadagi ekranni kichraytiradi, uning ortida hech narsa chizilmagan, web'da esa HTML sahifaning standart oq foni ko'rinadi | `AppFrame`: Navigator ortiga qora fon (`AppColors.backdrop`) + `index.html`da dark/light `background` |
+| Windows/Android'da "Android" ko'rinish | iOS'dagi SF shrifti boshqa platformalarda yo'q, Flutter Roboto'ga tushadi | **Inter** shrifti ilovaga qo'shildi (`assets/fonts/inter`, SIL OFL litsenziya) |
+| "Shablon" ko'rinish | Tizim ranglari (`systemBlue`, `systemGroupedBackground`) | O'z palitramiz: brend ko'k, iliq kulrang fon, dark'da `#0B0B10` |
+| Keng ekranda cho'zilish | Desktop brauzerda ro'yxat 1920px ga yoyilgan | `AppFrame`: `maxWidth: 600`, markazda |
+| Ko'p yorqin kvadratlar ko'zni charchatadi | Hamma ikonkalar "filled" | `AppIconBadgeStyle.tinted`: och fon + rangli ikonka |
+| Balans kartochkasi ro'yxatdan ajralmaydi | Oddiy oq kartochka | Gradientli "hero" kartochka, tugmalar uning ostida |
+
+### Shriftni butun tema bo'ylab almashtirish
+
+```dart
+static CupertinoTextThemeData _textTheme() {
+  const base = CupertinoTextThemeData(primaryColor: AppColors.primary);
+  TextStyle withFont(TextStyle s) => s.copyWith(fontFamily: 'Inter');
+  return CupertinoTextThemeData(
+    textStyle: withFont(base.textStyle),
+    navLargeTitleTextStyle: withFont(base.navLargeTitleTextStyle),
+    tabLabelTextStyle: withFont(base.tabLabelTextStyle),
+    // ... har bir uslub
+  );
+}
+```
+Faqat `textStyle` o'zgartirilsa, nav bar, tab bar va picker **eski shriftda**
+qoladi: har birining o'z uslubi bor. Standart uslublarni olib, faqat
+shrift va rangni almashtiramiz. O'lcham va harf oralig'i iOS'dagidek qoladi.
+`app_theme_test.dart` hamma uslub Inter'da ekanini tekshiradi.
+
+### `CupertinoApp.builder` - ilova "layout"i
+
+```dart
+CupertinoApp.router(
+  builder: (context, child) => AppFrame(child: child!),
+)
+```
+`builder` butun Navigator'ni (hamma sahifa va sheet'larni) o'rab oladi.
+React'dagi `<Layout>{children}</Layout>` ga o'xshaydi.
+
+### Gradient va shaffoflik
+
+| CSS | Flutter |
+|---|---|
+| `linear-gradient(135deg, a, b)` | `LinearGradient(begin: topLeft, end: bottomRight, colors: [a, b])` |
+| `rgb(255 255 255 / 0.15)` | `Colors.white.withValues(alpha: 0.15)` |
+| `box-shadow: 0 10px 24px ...` | `BoxShadow(offset: Offset(0, 10), blurRadius: 24)` |
+
+### Ajratuvchi chiziq
+Katta ikonkali qatorlarda (`TransactionTile`, 38px) iOS'ning standart
+chizig'i matndan oldin boshlanib qoladi. `AppSection(dividerIndent: ...)`
+chiziqni aniq matn boshidan boshlaydi. Qiymatni qatorning o'zi e'lon qiladi
+(`TransactionTile.dividerIndent`), shunda o'lcham bitta joyda turadi.

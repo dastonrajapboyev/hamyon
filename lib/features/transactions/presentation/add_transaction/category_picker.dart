@@ -106,10 +106,15 @@ class _CategoryChip extends StatelessWidget {
                     width: 2,
                   ),
                 ),
+                // Tanlanmagan - och (tinted), tanlangan - to'q (filled):
+                // tanlov rang orqali ham, halqa orqali ham ko'rinadi.
                 child: AppIconBadge(
                   icon: category.icon,
                   color: category.color,
                   size: _badge,
+                  style: selected
+                      ? AppIconBadgeStyle.filled
+                      : AppIconBadgeStyle.tinted,
                 ),
               ),
               Text(

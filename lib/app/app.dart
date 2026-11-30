@@ -8,6 +8,7 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hamyon/app/router/app_router.dart';
+import 'package:hamyon/app/shell/app_frame.dart';
 import 'package:hamyon/core/design_system/design_system.dart';
 
 /// Ilovaning root widget'i.
@@ -35,6 +36,11 @@ class HamyonApp extends ConsumerWidget {
       theme: AppTheme.theme,
 
       routerConfig: router,
+
+      // `builder` - router'ning butun ekranini (Navigator'ni) o'rab oladi.
+      // React'dagi <Layout>{children}</Layout> ga o'xshaydi. Bu yerda ikki
+      // ish: keng ekranda kontentni markazga olish va sheet ortidagi fon.
+      builder: (context, child) => AppFrame(child: child!),
     );
   }
 }

@@ -66,14 +66,17 @@ class AppButton extends StatelessWidget {
     // qolib ketsa, kompilyator xato beradi (exhaustiveness).
     final Widget button = switch (variant) {
       AppButtonVariant.primary => CupertinoButton.filled(
+        borderRadius: AppRadius.button,
         onPressed: onPressed,
         child: content,
       ),
       AppButtonVariant.secondary => CupertinoButton.tinted(
+        borderRadius: AppRadius.button,
         onPressed: onPressed,
         child: content,
       ),
       AppButtonVariant.destructive => CupertinoButton.tinted(
+        borderRadius: AppRadius.button,
         color: AppColors.expense,
         foregroundColor: AppColors.expense.resolveFrom(context),
         onPressed: onPressed,

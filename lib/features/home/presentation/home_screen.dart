@@ -90,6 +90,7 @@ class _FeedList extends ConsumerWidget {
       itemBuilder: (context, index) {
         final group = groups[index];
         return AppSection(
+          dividerIndent: TransactionTile.dividerIndent,
           header:
               '${formatDayLabel(group.day, today: today)}  ·  '
               '${formatMoney(group.total, sign: MoneySign.always)}',
@@ -121,7 +122,13 @@ class _EmptyFeed extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           spacing: AppSpacing.sm,
           children: [
-            Icon(CupertinoIcons.tray, size: 48, color: secondary),
+            const AppIconBadge(
+              icon: CupertinoIcons.tray,
+              color: AppColors.primary,
+              size: 64,
+              style: AppIconBadgeStyle.tinted,
+            ),
+            const SizedBox(height: AppSpacing.sm),
             const Text(
               "Bu oyda hali operatsiya yo'q",
               style: AppTypography.headline,

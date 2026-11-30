@@ -45,6 +45,13 @@ Bog'liqlik: `presentation → domain ← data`. `domain` sof Dart (Flutter impor
 Design system: `lib/core/design_system/` (tokenlar `AppColors`, `AppSpacing`, `AppRadius`,
 `AppTypography`; widget'lar `AppButton`, `AppCard`, `AppSection`, `AppIconBadge`).
 Widget'larda xom `Color(...)`/raqamli padding yozilmaydi, faqat tokenlar.
+Palitra o'zimizniki (tizim ranglari emas): `primary` #2F6BFF, `background`/`surface`/`surfacePressed`/`bar`/`separator`,
+`textPrimary`/`textSecondary`, `heroStart`/`heroEnd` (balans gradienti), `backdrop` (sheet ortidagi qora).
+Shrift: Inter (`assets/fonts/inter`, OFL), `AppTheme` har bir `CupertinoTextThemeData` uslubiga qo'llaydi.
+`AppFrame` (`CupertinoApp.builder`): kontent `maxWidth: 600`, Navigator ortida qora fon (web'da oq chaqnash bo'lmasin).
+`web/index.html` fon ranglari `AppColors.background` bilan bir xil saqlanadi.
+`AppIconBadgeStyle.tinted` - kategoriyalar/operatsiyalar; `filled` - sozlamalar va tanlangan kategoriya.
+Katta ikonkali qatorlar uchun `AppSection(dividerIndent: ...)`. Bosilgan qator: `AppColors.surfacePressed`.
 Named konstruktor Dart 3.14'da: `const new primary(...)` (nuqtasiz).
 
 Router: `lib/app/router/` (`AppRoutes` yo'l konstantalari, `routerProvider` - Riverpod `Provider<GoRouter>`).

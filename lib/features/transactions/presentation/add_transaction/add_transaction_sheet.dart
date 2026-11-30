@@ -111,7 +111,7 @@ class _AddTransactionSheetState extends ConsumerState<AddTransactionSheet> {
       context: context,
       builder: (context) => Container(
         height: 260,
-        color: CupertinoColors.systemBackground.resolveFrom(context),
+        color: AppColors.surface.resolveFrom(context),
         child: SafeArea(
           top: false,
           child: CupertinoDatePicker(

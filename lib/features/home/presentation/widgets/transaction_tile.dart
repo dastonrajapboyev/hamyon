@@ -14,6 +14,13 @@ class TransactionTile extends StatelessWidget {
 
   final TransactionItem item;
 
+  static const double _badgeSize = 38;
+  static const double _paddingStart = AppSpacing.lg;
+  static const double _gap = AppSpacing.md;
+
+  /// Ajratuvchi chiziq matn boshidan boshlanishi uchun (AppSection'ga).
+  static const double dividerIndent = _paddingStart + _badgeSize + _gap;
+
   @override
   Widget build(BuildContext context) {
     // Record maydonlarini "destructuring" qilish (TS: const {a, b} = item).
@@ -29,11 +36,24 @@ class TransactionTile extends StatelessWidget {
     }.resolveFrom(context);
 
     return CupertinoListTile(
+      padding: const EdgeInsets.symmetric(
+        horizontal: _paddingStart,
+        vertical: AppSpacing.md,
+      ),
+      leadingSize: _badgeSize,
+      leadingToTitle: _gap,
+      // Bosilganda tizimning kulrangi emas, o'z tokenimiz (dark'da ham to'q).
+      backgroundColorActivated: AppColors.surfacePressed.resolveFrom(context),
       leading: AppIconBadge(
         icon: category?.icon ?? CupertinoIcons.tag_fill,
         color: category?.color ?? CupertinoColors.systemGrey,
+        size: _badgeSize,
+        style: AppIconBadgeStyle.tinted,
       ),
-      title: Text(category?.name ?? 'Kategoriyasiz'),
+      title: Text(
+        category?.name ?? 'Kategoriyasiz',
+        style: const TextStyle(fontWeight: FontWeight.w500),
+      ),
       // `note == null ? null : ...` - izoh bo'lmasa subtitle umuman yo'q,
       // qator balandligi ham kichik bo'ladi.
       subtitle: note == null || note.isEmpty

@@ -7,6 +7,12 @@
 //
 // Har bir rang `CupertinoDynamicColor`: light va dark rejim uchun ikki xil
 // qiymat. Ishlatishda har doim `.resolveFrom(context)` chaqiriladi.
+//
+// Palitra (2-dars, 8-darsdan keyin yangilandi):
+//   brend      - ishonchli moliyaviy ko'k
+//   fon        - light'da iliq kulrang, dark'da sof qora emas
+//                (ko'zni kamroq charchatadi)
+//   semantika  - daromad yashil, xarajat marjon-qizil (agressiv emas)
 // =============================================================================
 
 import 'package:cupertino_ui/cupertino_ui.dart';
@@ -19,15 +25,25 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 abstract final class AppColors {
   // --- Brend ----------------------------------------------------------------
 
-  /// Asosiy brend rangi (tugmalar, aktiv elementlar).
+  /// Asosiy brend rangi (tugmalar, aktiv tab, tanlangan elementlar).
   //
-  // `withBrightness` - light va dark uchun alohida qiymat.
-  // Dark rejimda rang biroz yorqinroq bo'ladi, aks holda qora fonda
-  // xira ko'rinadi (Apple ham o'z ranglarini shunday qiladi).
+  // Dark rejimda rang biroz yorqinroq: aks holda qora fonda xira ko'rinadi.
   static const CupertinoDynamicColor primary =
       CupertinoDynamicColor.withBrightness(
-        color: Color(0xFF5856D6),
-        darkColor: Color(0xFF7D7AFF),
+        color: Color(0xFF2F6BFF),
+        darkColor: Color(0xFF5B8CFF),
+      );
+
+  /// Balans kartochkasi gradienti (yuqori-chap -> pastki-o'ng).
+  static const CupertinoDynamicColor heroStart =
+      CupertinoDynamicColor.withBrightness(
+        color: Color(0xFF3D7BFF),
+        darkColor: Color(0xFF2B5BE0),
+      );
+  static const CupertinoDynamicColor heroEnd =
+      CupertinoDynamicColor.withBrightness(
+        color: Color(0xFF5B3DF5),
+        darkColor: Color(0xFF4A2FC9),
       );
 
   // --- Moliyaviy semantika ---------------------------------------------
@@ -38,39 +54,73 @@ abstract final class AppColors {
   /// Daromad summalari.
   static const CupertinoDynamicColor income =
       CupertinoDynamicColor.withBrightness(
-        color: Color(0xFF248A3D),
-        darkColor: Color(0xFF30D158),
+        color: Color(0xFF13A36B),
+        darkColor: Color(0xFF34D399),
       );
 
-  /// Xarajat summalari.
+  /// Xarajat (ogohlantiruvchi joylarda: manfiy balans, o'chirish).
   static const CupertinoDynamicColor expense =
       CupertinoDynamicColor.withBrightness(
-        color: Color(0xFFD70015),
-        darkColor: Color(0xFFFF453A),
+        color: Color(0xFFE5484D),
+        darkColor: Color(0xFFFF6B6B),
       );
 
-  // --- Fon va matn -----------------------------------------------------
-  // iOS'ning tayyor tizim ranglariga semantik nom (alias) beramiz.
-  // Ular allaqachon light/dark va yuqori kontrast rejimlarini qo'llaydi.
+  // --- Fon va sirtlar ---------------------------------------------------
 
-  /// Ekran foni (iOS Settings'dagi kulrang fon).
+  /// Ekran foni.
   static const CupertinoDynamicColor background =
-      CupertinoColors.systemGroupedBackground;
+      CupertinoDynamicColor.withBrightness(
+        color: Color(0xFFF3F4F8),
+        darkColor: Color(0xFF0B0B10),
+      );
 
   /// Fon ustidagi kartochka va ro'yxat foni.
   static const CupertinoDynamicColor surface =
-      CupertinoColors.secondarySystemGroupedBackground;
+      CupertinoDynamicColor.withBrightness(
+        color: Color(0xFFFFFFFF),
+        darkColor: Color(0xFF17171E),
+      );
+
+  /// Bosilgan qator foni (dark'da ham to'q, oq "chaqnash" bo'lmasin).
+  static const CupertinoDynamicColor surfacePressed =
+      CupertinoDynamicColor.withBrightness(
+        color: Color(0xFFE6E8EF),
+        darkColor: Color(0xFF262630),
+      );
+
+  /// Nav bar va tab bar foni: yarim shaffof, orqasida blur.
+  static const CupertinoDynamicColor bar = CupertinoDynamicColor.withBrightness(
+    color: Color(0xE6F3F4F8),
+    darkColor: Color(0xE60B0B10),
+  );
+
+  // --- Matn ---------------------------------------------------------------
 
   /// Asosiy matn.
-  static const CupertinoDynamicColor textPrimary = CupertinoColors.label;
+  static const CupertinoDynamicColor textPrimary =
+      CupertinoDynamicColor.withBrightness(
+        color: Color(0xFF111118),
+        darkColor: Color(0xFFF4F4F7),
+      );
 
-  /// Ikkinchi darajali matn (izoh, sana).
+  /// Ikkinchi darajali matn (izoh, sana, sarlavha ostidagi yozuv).
   static const CupertinoDynamicColor textSecondary =
-      CupertinoColors.secondaryLabel;
+      CupertinoDynamicColor.withBrightness(
+        color: Color(0xFF6B6F80),
+        darkColor: Color(0xFF9A9DAE),
+      );
 
   /// Ajratuvchi chiziqlar.
-  static const CupertinoDynamicColor separator = CupertinoColors.separator;
+  static const CupertinoDynamicColor separator =
+      CupertinoDynamicColor.withBrightness(
+        color: Color(0xFFE3E5EC),
+        darkColor: Color(0xFF2A2A34),
+      );
 
-  /// Rangli fon ustidagi matn/ikonka (masalan, ikonka badge ichida).
-  static const Color onAccent = CupertinoColors.white;
+  /// Rangli fon ustidagi matn/ikonka (gradient kartochka, filled badge).
+  static const Color onAccent = Color(0xFFFFFFFF);
+
+  /// Sheet ochilganda orqadagi ekran kichrayadi: uning ORTIDAGI fon.
+  /// iOS'da har ikki rejimda ham qora.
+  static const Color backdrop = Color(0xFF000000);
 }

@@ -1,11 +1,11 @@
 {
-    "name": "hamyon",
-    "short_name": "hamyon",
+    "name": "Hamyon",
+    "short_name": "Hamyon",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "Hamyon - personal expense tracker",
+    "background_color": "#0B0B10",
+    "theme_color": "#2F6BFF",
+    "description": "Hamyon - shaxsiy xarajatlar hisobi",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

@@ -18,7 +18,11 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="Hamyon - personal expense tracker">
+  <meta name="description" content="Hamyon - shaxsiy xarajatlar hisobi">
+  <!-- Mobil brauzer manzil satri rangi (AppColors.background bilan bir xil). -->
+  <meta name="theme-color" content="#F3F4F8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B0B10" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
 
   <!--
     Uncomment the tag below to lay the app out underneath the parts of the
@@ -35,14 +39,25 @@
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="hamyon">
+  <meta name="apple-mobile-web-app-title" content="Hamyon">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>hamyon</title>
+  <title>Hamyon</title>
   <link rel="manifest" href="manifest.json">
+
+  <!--
+    Flutter yuklanguncha (va sheet ortida) sahifa foni. Standart oq fon
+    dark rejimda "chaqnab" ketadi. Ranglar AppColors.background bilan bir xil.
+  -->
+  <style>
+    html, body { margin: 0; background: #F3F4F8; }
+    @media (prefers-color-scheme: dark) {
+      html, body { background: #0B0B10; }
+    }
+  </style>
 </head>
 <body>
   <!--

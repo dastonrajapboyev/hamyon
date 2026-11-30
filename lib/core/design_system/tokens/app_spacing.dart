@@ -34,4 +34,5 @@ abstract final class AppRadius {
   // CSS'dagi `border-radius: 16px`.
   static const BorderRadius card = BorderRadius.all(Radius.circular(lg));
   static const BorderRadius badge = BorderRadius.all(Radius.circular(7));
+  static const BorderRadius button = BorderRadius.all(Radius.circular(14));
 }
