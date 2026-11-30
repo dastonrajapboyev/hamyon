@@ -1,0 +1,38 @@
+// =============================================================================
+// wrangler.jsonc - CLOUDFLARE WORKER KONFIGURATSIYASI
+// =============================================================================
+// Flutter'dagi pubspec.yaml + platforma sozlamalari ga o'xshaydi: worker nomi,
+// kirish fayli, runtime versiyasi va resurslar (D1 baza) shu yerda.
+// =============================================================================
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hamyon-api",
+  "main": "src/index.ts",
+
+  // Runtime API'lari shu sanadagi holatda "muzlatiladi": Cloudflare
+  // keyinroq xatti-harakatni o'zgartirsa ham, bizning worker buzilmaydi.
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  "observability": { "enabled": true },
+
+  // D1 - Cloudflare'ning SQLite bazasi. Kodda `c.env.DB` orqali olinadi.
+  // `database_id` hozircha soxta: 9-11-darslarda faqat LOKAL baza
+  // (`wrangler dev`, testlar) ishlatiladi. Haqiqiy bazani deploy paytida
+  // (16-dars) `wrangler d1 create hamyon` bilan yaratib, ID shu yerga yoziladi.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "hamyon",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "drizzle"
+    }
+  ],
+
+  // Oddiy (maxfiy bo'lmagan) sozlamalar. Maxfiylari `wrangler secret put`.
+  "vars": {
+    // Brauzerdan API'ga murojaat qilishiga ruxsat berilgan manzillar (CORS):
+    // lokal `flutter run` va GitHub Pages.
+    "ALLOWED_ORIGINS": "http://localhost:7206,https://dastonrajapboyev.github.io"
+  }
+}

@@ -49,6 +49,7 @@ lib/
 | ID               | [`uuid`](https://pub.dev/packages/uuid) (v7)                                                                                          |
 | Database         | [`drift`](https://pub.dev/packages/drift) (SQLite, web'da WASM)                                                                       |
 | Lint             | [`very_good_analysis`](https://pub.dev/packages/very_good_analysis)                                                                   |
+| Backend          | Cloudflare Workers + [Hono](https://hono.dev) + D1 (SQLite) + [Drizzle](https://orm.drizzle.team) + Zod/OpenAPI (`server/`)           |
 
 ## 🚀 Ishga tushirish
 
@@ -57,6 +58,16 @@ flutter pub get
 flutter run -d chrome      # Web
 flutter run -d windows     # Windows (Visual Studio C++ kerak)
 flutter run                # Ulangan telefon / emulator
+```
+
+Backend (`server/`, Node 22 + pnpm):
+
+```bash
+cd server
+pnpm install
+pnpm db:migrate:local      # lokal D1 bazaga migratsiyalar
+pnpm dev                   # http://localhost:8787/health, /docs (Swagger UI)
+pnpm test                  # testlar workerd runtime'ida
 ```
 
 ## ✅ Sifat tekshiruvi
@@ -79,7 +90,7 @@ dart format .              # Formatlash
 | 06  | [State (Riverpod)](docs/lessons/06-state-riverpod.md) | ✅    |
 | 07  | [Bosh ekran](docs/lessons/07-home-screen.md)          | ✅    |
 | 08  | [Xarajat qo'shish](docs/lessons/08-add-transaction.md) | ✅    |
-| 09  | Backend: Hono + D1                                    | ⏳    |
+| 09  | [Backend: Hono + D1](docs/lessons/09-backend-setup.md) | ✅    |
 | 10  | Backend: Auth                                         | ⏳    |
 | 11  | Backend: Sync API                                     | ⏳    |
 | 12  | Flutter'da sync                                       | ⏳    |

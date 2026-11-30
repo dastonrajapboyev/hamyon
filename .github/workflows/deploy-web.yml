@@ -17,6 +17,8 @@ name: Deploy web (GitHub Pages)
 on:
   push:
     branches: [main]
+    # Faqat backend o'zgarsa, ilovani qayta deploy qilish shart emas.
+    paths-ignore: ['server/**', '.github/workflows/server-ci.yml']
   # Actions sahifasidan qo'lda ishga tushirish tugmasi.
   workflow_dispatch:
 

@@ -1,0 +1,44 @@
+# =============================================================================
+# server-ci.yml - BACKEND (server/) TEKSHIRUVI
+# =============================================================================
+# Faqat server/ o'zgarganda ishlaydi: typecheck + testlar (haqiqiy workerd
+# runtime va lokal D1 bilan). Deploy hozircha yo'q - 16-darsda qo'shiladi.
+# =============================================================================
+
+name: Server CI
+
+on:
+  push:
+    branches: [main]
+    paths: ['server/**', '.github/workflows/server-ci.yml']
+  pull_request:
+    paths: ['server/**', '.github/workflows/server-ci.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+
+      # pnpm versiyasi package.json'dagi `packageManager` maydonidan olinadi.
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: server/package.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: server/pnpm-lock.yaml
+
+      # `--frozen-lockfile`: lock fayl package.json bilan mos kelmasa xato
+      # (`npm ci` ning pnpm'dagi ekvivalenti).
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test

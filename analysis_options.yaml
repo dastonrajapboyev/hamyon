@@ -27,6 +27,8 @@ analyzer:
     - windows/**
     - macos/**
     - linux/**
+    # Backend (TypeScript): node_modules'da minglab papka, analyzer sekinlashadi.
+    - server/**
 
   # Xatolarni qattiqroq qilamiz: bular "warning" emas, "error" bo'ladi.
   errors:

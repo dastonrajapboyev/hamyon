@@ -1,0 +1,6 @@
+node_modules/
+# wrangler'ning lokal holati (lokal D1 bazasi shu yerda)
+.wrangler/
+# Lokal maxfiy o'zgaruvchilar (wrangler secret'larning lokal nusxasi)
+.dev.vars*
+!.dev.vars.example

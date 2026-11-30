@@ -160,8 +160,8 @@ Python skript (`chr(92) + 'u00A0'`) bilan yozish yoki belgini `String.fromCharCo
 | 06 | State (Riverpod) | ✅ |
 | 07 | Bosh ekran | ✅ |
 | 08 | Xarajat qo'shish (forma, iOS sheet) | ✅ |
-| 09 | Backend: Hono + D1 + Drizzle sozlash (`server/`) | ⏭ keyingi |
-| 10 | Backend: Auth | ⏳ |
+| 09 | Backend: Hono + D1 + Drizzle sozlash (`server/`) | ✅ |
+| 10 | Backend: Auth | ⏭ keyingi |
 | 11 | Backend: Sync API (push/pull) | ⏳ |
 | 12 | Flutter'da sync (dio, offline queue) | ⏳ |
 | 13 | Statistika (grafiklar) | ⏳ |
@@ -178,3 +178,26 @@ dart format lib test
 dart run build_runner build   # freezed (keyin drift) kodini generatsiya qilish
 ```
 Muhit: Android SDK va Visual Studio (C++) hali o'rnatilmagan, hozircha faqat Chrome ishlaydi.
+
+## Backend (`server/`)
+Node 22, **pnpm 12** (`packageManager` maydoni), TypeScript 7. Buyruqlar `server/` ichida:
+```bash
+pnpm install
+pnpm typecheck && pnpm test          # testlar workerd runtime'ida, lokal D1
+pnpm db:generate                     # schema.ts o'zgarsa -> drizzle/NNNN_*.sql (nom: npx drizzle-kit generate --name <nom>)
+pnpm db:migrate:local
+pnpm dev                             # :8787 /health /docs /openapi.json
+pnpm cf-typegen                      # wrangler.jsonc o'zgarsa -> worker-configuration.d.ts (commit qilinadi)
+```
+- Tuzilma: `src/app.ts` (`createApp`, middleware: requestId, logger, secureHeaders, CORS `ALLOWED_ORIGINS`, `c.set('db')`),
+  `src/routes/*` (`OpenAPIHono` + `createRoute` + Zod sxema), `src/db/schema.ts`, `src/db/client.ts`, `src/types.ts` (`AppEnv`).
+- Sxema Flutter Drift jadvallarining egizagi: vaqt UTC ms int, pul tiyin int, enum text. Kalitlar `(user_id, id)`,
+  transactions -> categories kompozit FK. Migratsiyalar `drizzle/` (commit qilinadi). D1'da FK default yoqiq.
+- Xato formati: `{ "error": "<kod>" }`; ichki xato tafsiloti javobda yo'q.
+- Testlar: `@cloudflare/vitest-plugin` (`vitest-pool-workers` DEPRECATED), `import { env, exports } from 'cloudflare:workers'`,
+  migratsiyalar `test/setup.ts`da `applyD1Migrations`. Yangi cheklov uchun test yozilganda mutation bilan tekshirish.
+- pnpm build skriptlari faqat `pnpm-workspace.yaml` `allowBuilds` ro'yxatidagilar (esbuild, workerd).
+- `wrangler dev`ni to'xtatgandan keyin port egasini tekshirish (`Get-NetTCPConnection -LocalPort 8787`): TaskStop
+  Windows'da `node`/`workerd` bolalarini qoldirib ketadi; faqat `server\node_modules`dan ishga tushganlarini to'xtatish.
+- Deploy yo'q (16-dars): `database_id` soxta, foydalanuvchining Cloudflare akkauntiga hech narsa yuborilmaydi (so'ramasdan).
+- `analysis_options.yaml` `server/**`ni istisno qiladi (aks holda `flutter analyze` node_modules'ni aylanib 2+ daqiqa).
