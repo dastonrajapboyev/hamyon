@@ -10,9 +10,12 @@ import 'package:hamyon/features/transactions/domain/entities/transaction_type.da
 import 'package:hamyon/features/transactions/presentation/category_visuals.dart';
 
 class TransactionTile extends StatelessWidget {
-  const new({required this.item, super.key});
+  const new({required this.item, this.onTap, super.key});
 
   final TransactionItem item;
+
+  /// Bosilganda (odatda tahrirlash oynasi). `null` bo'lsa qator bosilmaydi.
+  final VoidCallback? onTap;
 
   static const double _badgeSize = 38;
   static const double _paddingStart = AppSpacing.lg;
@@ -44,6 +47,7 @@ class TransactionTile extends StatelessWidget {
       leadingToTitle: _gap,
       // Bosilganda tizimning kulrangi emas, o'z tokenimiz (dark'da ham to'q).
       backgroundColorActivated: AppColors.surfacePressed.resolveFrom(context),
+      onTap: onTap,
       leading: AppIconBadge(
         icon: category?.icon ?? CupertinoIcons.tag_fill,
         color: category?.color ?? CupertinoColors.systemGrey,

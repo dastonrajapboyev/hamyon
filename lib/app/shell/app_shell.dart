@@ -59,8 +59,8 @@ class AppShell extends StatelessWidget {
     // CSS'dagi `position: fixed; bottom: 0` bilan bir xil.
     final mediaQuery = MediaQuery.of(context);
 
-    return ColoredBox(
-      color: AppColors.background.resolveFrom(context),
+    // `AppMaxWidth` - keng ekranda tablar va kontent 600px ustunda.
+    return AppMaxWidth(
       child: Stack(
         children: [
           // Kontentga "pastda tab bar balandligicha joy band" deb aytamiz.

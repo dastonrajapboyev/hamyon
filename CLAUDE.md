@@ -48,7 +48,12 @@ Widget'larda xom `Color(...)`/raqamli padding yozilmaydi, faqat tokenlar.
 Palitra o'zimizniki (tizim ranglari emas): `primary` #2F6BFF, `background`/`surface`/`surfacePressed`/`bar`/`separator`,
 `textPrimary`/`textSecondary`, `heroStart`/`heroEnd` (balans gradienti), `backdrop` (sheet ortidagi qora).
 Shrift: Inter (`assets/fonts/inter`, OFL), `AppTheme` har bir `CupertinoTextThemeData` uslubiga qo'llaydi.
-`AppFrame` (`CupertinoApp.builder`): kontent `maxWidth: 600`, Navigator ortida qora fon (web'da oq chaqnash bo'lmasin).
+`AppFrame` (`CupertinoApp.builder`): faqat Navigator ortidagi fon (`AppColors.backdrop` dinamik: dark qora, light kulrang-ko'k).
+600px cheklov `AppShell` ichida (`AppMaxWidth`), Navigator butun oynani egallaydi (dialog xiralashtirishi to'liq qoplasin).
+Sheet'lar faqat `showAppSheet` orqali: < `AppLayout.wideBreakpoint` (700) - `showCupertinoSheet`, keng ekranda markazdagi oyna
+(builder'dagi `scrollController` nullable). Testlar default 800x600 = keng rejim; telefon rejimi uchun `tester.view.physicalSize`.
+Pastdan chiqadigan popup'lar (sana, action sheet) keng ekranda `dialogMaxWidth` bilan cheklanadi.
+`HapticFeedback` hech qachon `await` qilinmaydi (`unawaited`): testda javob kelmaydi, forma osilib qoladi.
 `web/index.html` fon ranglari `AppColors.background` bilan bir xil saqlanadi.
 `AppIconBadgeStyle.tinted` - kategoriyalar/operatsiyalar; `filled` - sozlamalar va tanlangan kategoriya.
 Katta ikonkali qatorlar uchun `AppSection(dividerIndent: ...)`. Bosilgan qator: `AppColors.surfacePressed`.
@@ -115,6 +120,8 @@ Pages'da COOP/COEP header yo'q -> drift IndexedDB ishlatadi (OPFS emas); OPFS ke
 `gh` CLI o'rnatilmagan. Repo hozircha private: Pages ishlashi uchun foydalanuvchi uni public qilishi va
 Settings -> Pages -> Source: GitHub Actions ni yoqishi kerak.
 
+Tahrirlash: `showEditTransactionSheet(context, tx)`, `TransactionForm(initialType, editing: tx)`, `TransactionsController.edit`
+(`copyWith` + `updatedAt`, `id`/`createdAt` o'zgarmaydi). 8-dars topshirig'ining 1-2 bandlari shu bilan bajarilgan.
 Formalar (8-dars): `presentation/add_transaction/` - `TransactionDraft` (freezed, nullable maydonlar) + `TransactionForm`
 (`@riverpod class`, family `initialType`) + sheet (`showCupertinoSheet(scrollableBuilder: ...)`, natija `pop(id)`).
 Summa: `AmountInputFormatter` + `parseAmount`, `maxAmountMajor` = 1 trillion. TextEditingController'lar `dispose` qilinadi.

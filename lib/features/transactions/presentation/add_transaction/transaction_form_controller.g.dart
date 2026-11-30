@@ -16,7 +16,8 @@ final class TransactionFormProvider
     extends $NotifierProvider<TransactionForm, TransactionDraft> {
   TransactionFormProvider._({
     required TransactionFormFamily super.from,
-    required TransactionType super.argument,
+    required ({TransactionType initialType, Transaction? editing})
+    super.argument,
   }) : super(
          retry: null,
          name: r'transactionFormProvider',
@@ -32,7 +33,7 @@ final class TransactionFormProvider
   String toString() {
     return r'transactionFormProvider'
         ''
-        '($argument)';
+        '$argument';
   }
 
   @$internal
@@ -58,7 +59,7 @@ final class TransactionFormProvider
   }
 }
 
-String _$transactionFormHash() => r'ef2669695db330211316810519b7a44767362a14';
+String _$transactionFormHash() => r'5a0e8b792949d9832c2221ef0b6cbae2441522a7';
 
 final class TransactionFormFamily extends $Family
     with
@@ -67,7 +68,7 @@ final class TransactionFormFamily extends $Family
           TransactionDraft,
           TransactionDraft,
           TransactionDraft,
-          TransactionType
+          ({TransactionType initialType, Transaction? editing})
         > {
   TransactionFormFamily._()
     : super(
@@ -78,18 +79,28 @@ final class TransactionFormFamily extends $Family
         isAutoDispose: true,
       );
 
-  TransactionFormProvider call({required TransactionType initialType}) =>
-      TransactionFormProvider._(argument: initialType, from: this);
+  TransactionFormProvider call({
+    required TransactionType initialType,
+    Transaction? editing,
+  }) => TransactionFormProvider._(
+    argument: (initialType: initialType, editing: editing),
+    from: this,
+  );
 
   @override
   String toString() => r'transactionFormProvider';
 }
 
 abstract class _$TransactionForm extends $Notifier<TransactionDraft> {
-  late final _$args = ref.$arg as TransactionType;
-  TransactionType get initialType => _$args;
+  late final _$args =
+      ref.$arg as ({TransactionType initialType, Transaction? editing});
+  TransactionType get initialType => _$args.initialType;
+  Transaction? get editing => _$args.editing;
 
-  TransactionDraft build({required TransactionType initialType});
+  TransactionDraft build({
+    required TransactionType initialType,
+    Transaction? editing,
+  });
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
@@ -102,6 +113,9 @@ abstract class _$TransactionForm extends $Notifier<TransactionDraft> {
               Object?,
               Object?
             >;
-    return element.handleCreate(ref, () => build(initialType: _$args));
+    return element.handleCreate(
+      ref,
+      () => build(initialType: _$args.initialType, editing: _$args.editing),
+    );
   }
 }

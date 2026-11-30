@@ -54,6 +54,33 @@ class TransactionsController extends _$TransactionsController {
     return transaction.id;
   }
 
+  /// Mavjud operatsiyani o'zgartiradi. `id` va `createdAt` o'zgarmaydi,
+  /// `updatedAt` yangilanadi: sync'da (11-12-darslar) "kim oxirgi
+  /// o'zgartirgan" shu maydon bo'yicha hal qilinadi (last-write-wins).
+  Future<String> edit(
+    Transaction original, {
+    required TransactionType type,
+    required Money amount,
+    required String categoryId,
+    required DateTime occurredAt,
+    String? note,
+  }) async {
+    // `copyWith` - o'zgarmas (immutable) obyektning yangi nusxasi.
+    // TS'dagi `{ ...original, amount, updatedAt }` spread bilan bir xil.
+    final updated = original.copyWith(
+      type: type,
+      amount: amount,
+      categoryId: categoryId,
+      occurredAt: occurredAt.toUtc(),
+      note: note,
+      updatedAt: ref.read(clockProvider)().toUtc(),
+    );
+
+    // `save` - upsert (5-dars): shu ID bor bo'lsa, yangilaydi.
+    await _run(() => ref.read(transactionRepositoryProvider).save(updated));
+    return updated.id;
+  }
+
   Future<void> delete(String id) =>
       _run(() => ref.read(transactionRepositoryProvider).delete(id));
 

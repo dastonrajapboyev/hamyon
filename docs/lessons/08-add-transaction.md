@@ -211,15 +211,50 @@ MSYS_NO_PATHCONV=1 flutter build web --release --base-href /hamyon/
 4. **Daromad**ga o'ting: kategoriyalar almashadi, tanlov tozalanadi.
 5. Sheet'ni pastga surib yoping: hech narsa saqlanmaydi.
 
+## 🔄 Yangilanish: tahrirlash, o'chirish, adaptiv sheet
+
+UI/UX yaxshilash bosqichida quyidagilar qo'shildi.
+
+### Sheet ortidagi qora fon
+Avval `AppFrame` butun Navigator'ni 600px ustunga solib, ostiga qora fon
+qo'yardi. Desktop'da sheet ochilsa, orqadagi sahifa kichrayib, kulrang ekran
+o'rtasida **qora to'rtburchak** paydo bo'lardi.
+
+| Avval | Endi |
+|---|---|
+| `AppFrame` = 600px + qora fon | `AppFrame` = faqat fon; 600px `AppShell` ichida (`AppMaxWidth`) |
+| Hamma joyda iOS sheet | `showAppSheet`: < 700px - iOS sheet, >= 700px - markazdagi oyna |
+| Fon har doim qora | `AppColors.backdrop` dinamik: dark'da qora, light'da kulrang-ko'k |
+
+Keng ekranda iPad'dagi "form sheet" uslubi: ortidagi ekran kichraymaydi,
+faqat xiralashadi. Fonni bosish yoki `Esc` oynani yopadi. React'dagi
+responsive `<Dialog>` / `<Drawer>` almashinuviga o'xshaydi.
+
+### Tahrirlash va o'chirish
+- Bosh ekrandagi qator bosilsa, o'sha forma **tahrirlash** rejimida ochiladi:
+  `showEditTransactionSheet(context, transaction)`.
+- `TransactionForm` family'siga `Transaction? editing` parametri qo'shildi.
+  Freezed `==` ni yozib bergani uchun obyektni ham family kaliti qilsa bo'ladi.
+- `TransactionsController.edit`: `copyWith(..., updatedAt: now)` + `save`
+  (upsert). `id` va `createdAt` o'zgarmaydi: sync'da (11-12-darslar) yozuv
+  ID bo'yicha topiladi, konflikt `updatedAt` bo'yicha hal qilinadi.
+- Kun o'zgartirilsa, operatsiyaning **soati saqlanadi**.
+- "O'chirish" - formaning pastida, `CupertinoActionSheet` bilan tasdiq.
+
+### Mayda, lekin sezilarli UX
+- **Enter / klaviaturadagi "Tayyor"**: forma to'liq bo'lsa, saqlaydi.
+- **Haptic** (telefon tebranishi): saqlash va o'chirishda. Natija
+  `unawaited`: testda platforma javob bermaydi, `await` qilinsa forma
+  osilib qolardi (testlar aynan shuni ushladi).
+- Sana tanlagichda **"Tayyor"** tugmasi. Desktop'da pastki panellar
+  butun oyna bo'ylab cho'zilmaydi.
+
 ## 📝 Topshiriq
 
-1. **Tahrirlash:** bosh ekrandagi qator bosilganda o'sha sheet tahrirlash
-   rejimida ochilsin (maydonlar to'ldirilgan, sarlavha "Tahrirlash").
-   Maslahat: `TransactionForm.build`ga ixtiyoriy `Transaction? initial`
-   parametri; saqlashda `copyWith(..., updatedAt: now)` + `repository.save`.
-   `createdAt` o'zgarmasligi kerak, nega?
-2. **O'chirish:** tahrirlash rejimida pastda qizil "O'chirish" tugmasi
-   (`AppButtonVariant.destructive`), oldidan `CupertinoAlertDialog` bilan tasdiq.
+1. ~~**Tahrirlash**~~ va 2. ~~**O'chirish**~~: kodda bajarildi (yuqoridagi
+   bo'lim). Namuna yechim sifatida `transaction_form_controller.dart` va
+   `add_transaction_sheet.dart`ni o'qib chiqing. Savol: nega `edit`
+   `createdAt`ga tegmaydi?
 3. Saqlangandan keyin bosh ekranda yangi qator 1 soniya ajratib (highlight)
    ko'rsatilsin. `showAddTransactionSheet` qaytargan `id`dan foydalaning.
 4. ⭐ Forma o'zgartirilgan bo'lsa, sheet'ni pastga surib yopishda "O'zgarishlar

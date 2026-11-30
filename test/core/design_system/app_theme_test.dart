@@ -47,8 +47,8 @@ void main() {
     });
   });
 
-  group('AppFrame', () {
-    Future<void> pumpFrame(WidgetTester tester, Size size) async {
+  group('AppMaxWidth', () {
+    Future<void> pumpPage(WidgetTester tester, Size size) async {
       tester.view
         ..physicalSize = size
         ..devicePixelRatio = 1;
@@ -57,39 +57,69 @@ void main() {
 
       await tester.pumpWidget(
         const CupertinoApp(
-          home: AppFrame(child: SizedBox.expand(key: Key('content'))),
+          home: AppMaxWidth(child: SizedBox.expand(key: Key('content'))),
         ),
       );
     }
 
     testWidgets('keng ekranda kontent 600px, markazda', (tester) async {
-      await pumpFrame(tester, const Size(1400, 900));
+      await pumpPage(tester, const Size(1400, 900));
 
       final rect = tester.getRect(find.byKey(const Key('content')));
-      expect(rect.width, AppFrame.maxContentWidth);
+      expect(rect.width, AppLayout.maxContentWidth);
       expect(rect.center.dx, 700);
     });
 
     testWidgets('telefonda butun kenglik', (tester) async {
-      await pumpFrame(tester, const Size(390, 844));
+      await pumpPage(tester, const Size(390, 844));
 
       expect(tester.getSize(find.byKey(const Key('content'))).width, 390);
     });
+  });
 
-    testWidgets("sheet ortidagi fon qora (oq chaqnash bo'lmasin)", (
+  group('AppFrame', () {
+    Future<Color> backdropColor(WidgetTester tester, Brightness mode) async {
+      await tester.pumpWidget(
+        CupertinoApp(
+          theme: AppTheme.theme.copyWith(brightness: mode),
+          home: const AppFrame(child: SizedBox.expand(key: Key('content'))),
+        ),
+      );
+      return tester
+          .widget<ColoredBox>(
+            find
+                .ancestor(
+                  of: find.byKey(const Key('content')),
+                  matching: find.byType(ColoredBox),
+                )
+                .first,
+          )
+          .color;
+    }
+
+    testWidgets("sheet ortidagi fon: dark'da qora, light'da qora EMAS", (
       tester,
     ) async {
-      await pumpFrame(tester, const Size(390, 844));
+      // Web'da oq chaqnash bo'lmasin (dark), light'da esa keskin qora
+      // "teshik" ko'rinmasin.
+      final dark = await backdropColor(tester, Brightness.dark);
+      expect(dark.toARGB32(), 0xFF000000);
 
-      final backdrop = tester.widget<ColoredBox>(
-        find
-            .ancestor(
-              of: find.byKey(const Key('content')),
-              matching: find.byType(ColoredBox),
-            )
-            .first,
-      );
-      expect(backdrop.color, AppColors.backdrop);
+      final light = await backdropColor(tester, Brightness.light);
+      expect(light.toARGB32(), AppColors.backdrop.color.toARGB32());
+      expect(light.toARGB32(), isNot(0xFF000000));
+    });
+
+    testWidgets('Navigator butun oynani egallaydi (cheklov sahifalarda)', (
+      tester,
+    ) async {
+      tester.view
+        ..physicalSize = const Size(1400, 900)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      await backdropColor(tester, Brightness.light);
+      expect(tester.getSize(find.byKey(const Key('content'))).width, 1400);
     });
   });
 }

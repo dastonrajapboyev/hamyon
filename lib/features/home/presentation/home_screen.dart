@@ -99,7 +99,13 @@ class _FeedList extends ConsumerWidget {
               // `key` - ro'yxat elementlari o'zgarganda Flutter qaysi
               // widget qaysi yozuvga tegishli ekanini bilsin. React'dagi
               // `key={item.id}` bilan aynan bir xil.
-              TransactionTile(key: ValueKey(item.transaction.id), item: item),
+              TransactionTile(
+                key: ValueKey(item.transaction.id),
+                item: item,
+                // Bosilsa - tahrirlash (o'chirish ham shu oynada).
+                onTap: () =>
+                    showEditTransactionSheet(context, item.transaction),
+              ),
           ],
         );
       },

@@ -126,6 +126,19 @@ abstract final class AppColors {
   static const Color onAccent = Color(0xFFFFFFFF);
 
   /// Sheet ochilganda orqadagi ekran kichrayadi: uning ORTIDAGI fon.
-  /// iOS'da har ikki rejimda ham qora.
-  static const Color backdrop = Color(0xFF000000);
+  //
+  // iOS'da ikkala rejimda ham qora, lekin light rejimda qora "teshik"
+  // keskin ko'rinadi. Light'da to'qroq kulrang-ko'k: kichraygan ekran
+  // (ustiga 10% qoralik tushadi) undan baribir ajralib turadi.
+  static const CupertinoDynamicColor backdrop =
+      CupertinoDynamicColor.withBrightness(
+        color: Color(0xFFC3C7D4),
+        darkColor: Color(0xFF000000),
+      );
+
+  /// Keng ekranda oyna (dialog) ortidagi xiralashtiruvchi qatlam.
+  static const Color scrim = Color(0x66000000);
+
+  /// Suzib turgan oynalar soyasi.
+  static const Color shadow = Color(0x40000000);
 }

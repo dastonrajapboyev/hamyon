@@ -8,6 +8,8 @@ import 'package:hamyon/core/database/app_database.dart';
 import 'package:hamyon/core/database/database_provider.dart';
 import 'package:hamyon/core/domain/money.dart';
 import 'package:hamyon/core/providers/core_providers.dart';
+import 'package:hamyon/features/transactions/data/repository_providers.dart';
+import 'package:hamyon/features/transactions/domain/entities/transaction.dart';
 import 'package:hamyon/features/transactions/domain/entities/transaction_type.dart';
 import 'package:hamyon/features/transactions/presentation/add_transaction/transaction_form_controller.dart';
 import 'package:hamyon/features/transactions/presentation/providers/transactions_controller.dart';
@@ -106,5 +108,65 @@ void main() {
 
   test("to'liq bo'lmagan formani submit qilib bo'lmaydi", () {
     expect(() => form().submit(), throwsStateError);
+  });
+
+  group('tahrirlash', () {
+    final createdAt = DateTime.utc(2026, 11, 20, 9);
+    final original = Transaction.create(
+      id: 'tx-1',
+      now: createdAt,
+      type: TransactionType.expense,
+      amount: const Money.fromMajor(50000),
+      categoryId: 'default-food',
+      occurredAt: DateTime.utc(2026, 11, 20, 9, 15),
+      note: 'Bozor',
+    );
+    final editProvider = transactionFormProvider(
+      initialType: TransactionType.expense,
+      editing: original,
+    );
+
+    test("forma operatsiya qiymatlari bilan to'ladi", () {
+      container.listen(editProvider, (_, _) {});
+      final draft = container.read(editProvider);
+
+      expect(draft.amount, const Money.fromMajor(50000));
+      expect(draft.categoryId, 'default-food');
+      expect(draft.note, 'Bozor');
+      expect(draft.occurredAt, original.occurredAt.toLocal());
+      expect(draft.canSubmit, isTrue);
+    });
+
+    test("kun o'zgarsa, operatsiyaning soati saqlanadi", () {
+      container.listen(editProvider, (_, _) {});
+      container.read(editProvider.notifier).setDate(DateTime(2026, 11, 18));
+
+      final local = original.occurredAt.toLocal();
+      expect(
+        container.read(editProvider).occurredAt,
+        DateTime(2026, 11, 18, local.hour, local.minute, local.second),
+      );
+    });
+
+    test(
+      "submit: o'sha ID yangilanadi, createdAt qoladi, updatedAt yangi",
+      () async {
+        final repo = container.read(transactionRepositoryProvider);
+        await repo.save(original);
+
+        container.listen(editProvider, (_, _) {});
+        final form = container.read(editProvider.notifier)
+          ..setAmount(const Money.fromMajor(65000))
+          ..setNote('');
+        final id = await form.submit();
+
+        final saved = await repo.getById(id);
+        expect(id, 'tx-1');
+        expect(saved?.amount, const Money.fromMajor(65000));
+        expect(saved?.note, isNull);
+        expect(saved?.createdAt, createdAt);
+        expect(saved?.updatedAt, now.toUtc());
+      },
+    );
   });
 }
