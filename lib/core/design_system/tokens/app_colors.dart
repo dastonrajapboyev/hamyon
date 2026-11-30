@@ -88,11 +88,16 @@ abstract final class AppColors {
         darkColor: Color(0xFF262630),
       );
 
-  /// Nav bar va tab bar foni: yarim shaffof, orqasida blur.
+  /// Nav bar va tab bar foni: yarim shaffof, orqasida blur (iOS uslubi).
   static const CupertinoDynamicColor bar = CupertinoDynamicColor.withBrightness(
     color: Color(0xE6F3F4F8),
     darkColor: Color(0xE60B0B10),
   );
+
+  /// Web uchun NOSHAFFOF bar foni. Fon to'liq noshaffof bo'lsa, Cupertino
+  /// bar'lari blur'ni (BackdropFilter) umuman chizmaydi. Web'da blur har
+  /// kadrda orqadagi tasvirni qayta ishlaydi va scroll'ni qotiradi.
+  static const CupertinoDynamicColor barOpaque = background;
 
   // --- Matn ---------------------------------------------------------------
 

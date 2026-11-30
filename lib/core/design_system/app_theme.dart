@@ -8,6 +8,8 @@
 // =============================================================================
 
 import 'package:cupertino_ui/cupertino_ui.dart';
+// `kIsWeb` - web'da kompilyatsiya qilinganda `true` (compile-time const).
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:hamyon/core/design_system/tokens/app_colors.dart';
 
 abstract final class AppTheme {
@@ -24,7 +26,8 @@ abstract final class AppTheme {
   static final CupertinoThemeData theme = CupertinoThemeData(
     primaryColor: AppColors.primary,
     scaffoldBackgroundColor: AppColors.background,
-    barBackgroundColor: AppColors.bar,
+    // Telefonda iOS'dagidek shaffof + blur, web'da noshaffof (tezlik uchun).
+    barBackgroundColor: kIsWeb ? AppColors.barOpaque : AppColors.bar,
     textTheme: _textTheme(),
   );
 

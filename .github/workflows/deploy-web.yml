@@ -51,7 +51,10 @@ jobs:
       - run: flutter test --timeout 30s
 
       # Project Pages manzili `/<repo>/` da, shuning uchun base-href shart.
-      - run: flutter build web --release --base-href /hamyon/
+      # `--wasm`: WebAssembly (skwasm renderer) - JS versiyasidan sezilarli
+      # tezroq. WasmGC'ni qo'llamaydigan brauzer avtomatik JS (main.dart.js)
+      # versiyasini yuklaydi, ikkalasi ham build'da bor.
+      - run: flutter build web --wasm --release --base-href /hamyon/
 
       # Router URL'lari hozircha `#/...` (hash) ko'rinishida, shuning uchun
       # 404 sahifa shart emas. Lekin `#`siz URL'ga o'tganda (16-dars) ham

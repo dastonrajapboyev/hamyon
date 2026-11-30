@@ -52,6 +52,13 @@ Shrift: Inter (`assets/fonts/inter`, OFL), `AppTheme` har bir `CupertinoTextThem
 `web/index.html` fon ranglari `AppColors.background` bilan bir xil saqlanadi.
 `AppIconBadgeStyle.tinted` - kategoriyalar/operatsiyalar; `filled` - sozlamalar va tanlangan kategoriya.
 Katta ikonkali qatorlar uchun `AppSection(dividerIndent: ...)`. Bosilgan qator: `AppColors.surfacePressed`.
+
+Web performance: `flutter run` (debug, DDC) web'da sekin - tezlikni faqat release'da baholash.
+Web'da bar'lar noshaffof (`kIsWeb ? AppColors.barOpaque : AppColors.bar`) - BackdropFilter blur chizilmaydi.
+Release web build `--wasm` (skwasm, JS fallback bilan). `uses-material-design: true` qoladi: go_router material_ui'ni
+import qiladi, `false` bo'lsa MaterialIcons ogohlantirishi chiqadi (tree-shaking bilan ~1KB).
+Foydalanuvchi `flutter run`i ishlab turganda release build kerak bo'lsa: `git worktree add --detach $TMP/hamyon-wasm HEAD`
+va o'sha nusxada build qilish (alohida `build/`, `.dart_tool/`); preview `python -m http.server 7300` (build/web ichida).
 Named konstruktor Dart 3.14'da: `const new primary(...)` (nuqtasiz).
 
 Router: `lib/app/router/` (`AppRoutes` yo'l konstantalari, `routerProvider` - Riverpod `Provider<GoRouter>`).

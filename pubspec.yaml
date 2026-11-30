@@ -55,9 +55,12 @@ dev_dependencies:
 
 # The following section is specific to Flutter packages.
 flutter:
-  # Material ishlatilmaydi (faqat cupertino_ui), shuning uchun Material
-  # Icons shriftini ilovaga qo'shmaymiz.
-  uses-material-design: false
+  # Biz Material ishlatmaymiz, lekin go_router paketi Material sahifalari
+  # uchun material_ui'ni import qiladi va compiler MaterialIcons shriftini
+  # kutadi (`false` bo'lsa build ogohlantiradi, ikonka bo'sh chiqishi mumkin).
+  # Icon tree-shaking ishlatilmagan ikonkalarni olib tashlaydi: shrift
+  # 1.6MB dan ~1KB gacha kichrayadi.
+  uses-material-design: true
 
   # Inter - SF Pro'ga eng yaqin ochiq shrift (SIL OFL). Windows/Android/web'da
   # iOS'dagi SF yo'q, standart fallback (Roboto) ilovani "Android" qilib
